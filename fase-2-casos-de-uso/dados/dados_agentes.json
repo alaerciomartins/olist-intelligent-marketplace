@@ -1,0 +1,864 @@
+{
+ "fonte": "Base histórica Olist (set/2016 a out/2018), camada analítica do projeto",
+ "logistica": {
+  "pedidos_validos": 95097,
+  "atrasados": 7793,
+  "taxa_atraso": 8.19,
+  "etapas_mediana_dias": {
+   "Aprovação": {
+    "no prazo": 0.0,
+    "atrasado": 0.0
+   },
+   "Postagem pelo vendedor": {
+    "no prazo": 1.8,
+    "atrasado": 3.0
+   },
+   "Transporte": {
+    "no prazo": 6.9,
+    "atrasado": 23.9
+   }
+  },
+  "atraso_se_postou_depois_do_limite": 24.48,
+  "atraso_se_postou_no_limite": 6.56,
+  "pedidos_postados_depois_do_limite": 8694,
+  "atrasos_com_postagem_atrasada_pct": 27.31,
+  "atraso_mesmo_estado": 6.13,
+  "atraso_outro_estado": 9.35,
+  "mensal": [
+   {
+    "mes": "2017-01",
+    "pedidos": 749,
+    "taxa": 3.07
+   },
+   {
+    "mes": "2017-02",
+    "pedidos": 1650,
+    "taxa": 3.21
+   },
+   {
+    "mes": "2017-03",
+    "pedidos": 2545,
+    "taxa": 5.58
+   },
+   {
+    "mes": "2017-04",
+    "pedidos": 2279,
+    "taxa": 7.85
+   },
+   {
+    "mes": "2017-05",
+    "pedidos": 3530,
+    "taxa": 3.63
+   },
+   {
+    "mes": "2017-06",
+    "pedidos": 3130,
+    "taxa": 3.83
+   },
+   {
+    "mes": "2017-07",
+    "pedidos": 3841,
+    "taxa": 3.46
+   },
+   {
+    "mes": "2017-08",
+    "pedidos": 4190,
+    "taxa": 3.32
+   },
+   {
+    "mes": "2017-09",
+    "pedidos": 4137,
+    "taxa": 5.2
+   },
+   {
+    "mes": "2017-10",
+    "pedidos": 4478,
+    "taxa": 5.29
+   },
+   {
+    "mes": "2017-11",
+    "pedidos": 7287,
+    "taxa": 14.31
+   },
+   {
+    "mes": "2017-12",
+    "pedidos": 5508,
+    "taxa": 8.35
+   },
+   {
+    "mes": "2018-01",
+    "pedidos": 7045,
+    "taxa": 6.57
+   },
+   {
+    "mes": "2018-02",
+    "pedidos": 6543,
+    "taxa": 16.02
+   },
+   {
+    "mes": "2018-03",
+    "pedidos": 7001,
+    "taxa": 21.37
+   },
+   {
+    "mes": "2018-04",
+    "pedidos": 6409,
+    "taxa": 5.52
+   },
+   {
+    "mes": "2018-05",
+    "pedidos": 6681,
+    "taxa": 8.25
+   },
+   {
+    "mes": "2018-06",
+    "pedidos": 5973,
+    "taxa": 1.37
+   },
+   {
+    "mes": "2018-07",
+    "pedidos": 5593,
+    "taxa": 4.76
+   },
+   {
+    "mes": "2018-08",
+    "pedidos": 6265,
+    "taxa": 10.49
+   }
+  ],
+  "estados": [
+   {
+    "uf": "AL",
+    "pedidos": 393,
+    "taxa": 23.66
+   },
+   {
+    "uf": "MA",
+    "pedidos": 705,
+    "taxa": 20.0
+   },
+   {
+    "uf": "PI",
+    "pedidos": 469,
+    "taxa": 16.2
+   },
+   {
+    "uf": "CE",
+    "pedidos": 1260,
+    "taxa": 15.56
+   },
+   {
+    "uf": "SE",
+    "pedidos": 333,
+    "taxa": 15.32
+   },
+   {
+    "uf": "BA",
+    "pedidos": 3210,
+    "taxa": 14.08
+   },
+   {
+    "uf": "RJ",
+    "pedidos": 12212,
+    "taxa": 13.59
+   },
+   {
+    "uf": "ES",
+    "pedidos": 1968,
+    "taxa": 12.3
+   },
+   {
+    "uf": "PA",
+    "pedidos": 936,
+    "taxa": 12.29
+   },
+   {
+    "uf": "MS",
+    "pedidos": 696,
+    "taxa": 11.64
+   },
+   {
+    "uf": "PB",
+    "pedidos": 509,
+    "taxa": 11.0
+   },
+   {
+    "uf": "PE",
+    "pedidos": 1573,
+    "taxa": 10.93
+   },
+   {
+    "uf": "RN",
+    "pedidos": 467,
+    "taxa": 10.71
+   },
+   {
+    "uf": "SC",
+    "pedidos": 3492,
+    "taxa": 9.91
+   },
+   {
+    "uf": "GO",
+    "pedidos": 1921,
+    "taxa": 8.22
+   },
+   {
+    "uf": "RS",
+    "pedidos": 5262,
+    "taxa": 7.26
+   },
+   {
+    "uf": "DF",
+    "pedidos": 2041,
+    "taxa": 7.2
+   },
+   {
+    "uf": "MT",
+    "pedidos": 871,
+    "taxa": 6.89
+   },
+   {
+    "uf": "SP",
+    "pedidos": 39908,
+    "taxa": 5.96
+   },
+   {
+    "uf": "MG",
+    "pedidos": 11189,
+    "taxa": 5.67
+   },
+   {
+    "uf": "PR",
+    "pedidos": 4842,
+    "taxa": 5.06
+   }
+  ],
+  "vendedores_total": 2948,
+  "vendedores_metade_dos_atrasos": 102,
+  "vendedores_metade_dos_atrasos_pct": 3.46,
+  "categoria_taxa_min": 6.23,
+  "categoria_taxa_max": 9.9,
+  "status": {
+   "delivered": 96478,
+   "shipped": 1107,
+   "canceled": 625,
+   "unavailable": 609,
+   "invoiced": 314,
+   "processing": 301,
+   "created": 5,
+   "approved": 2
+  },
+  "em_andamento_no_recorte": 1729
+ },
+ "reviews": {
+  "notas": [
+   {
+    "nota": 1,
+    "avaliacoes": 11363,
+    "com_comentario_pct": 76.62
+   },
+   {
+    "nota": 2,
+    "avaliacoes": 3131,
+    "com_comentario_pct": 68.13
+   },
+   {
+    "nota": 3,
+    "avaliacoes": 8133,
+    "com_comentario_pct": 43.5
+   },
+   {
+    "nota": 4,
+    "avaliacoes": 19038,
+    "com_comentario_pct": 31.25
+   },
+   {
+    "nota": 5,
+    "avaliacoes": 57008,
+    "com_comentario_pct": 35.87
+   }
+  ],
+  "negativas_com_comentario": 10839,
+  "situacao_do_pedido": {
+   "no prazo": 6267,
+   "atrasado": 2856,
+   "não entregue": 1604,
+   "sem data válida": 112
+  },
+  "negativas_no_prazo_pct": 57.82,
+  "negativas_atrasado_pct": 26.35,
+  "temas_palavra_chave": {
+   "Produto não recebido": {
+    "total": 2877,
+    "no prazo": 815,
+    "atrasado": 1413
+   },
+   "Atraso na entrega": {
+    "total": 1757,
+    "no prazo": 582,
+    "atrasado": 827
+   },
+   "Entrega incompleta": {
+    "total": 1005,
+    "no prazo": 808,
+    "atrasado": 115
+   },
+   "Defeito ou danificado": {
+    "total": 693,
+    "no prazo": 637,
+    "atrasado": 32
+   },
+   "Produto errado ou diferente": {
+    "total": 828,
+    "no prazo": 728,
+    "atrasado": 52
+   },
+   "Qualidade abaixo da expectativa": {
+    "total": 1045,
+    "no prazo": 767,
+    "atrasado": 166
+   },
+   "Atendimento": {
+    "total": 879,
+    "no prazo": 481,
+    "atrasado": 241
+   },
+   "Cobrança ou nota fiscal": {
+    "total": 827,
+    "no prazo": 420,
+    "atrasado": 157
+   }
+  },
+  "sem_palavra_chave": 3411,
+  "sem_palavra_chave_pct": 31.47,
+  "nao_recebi_em_pedido_entregue": 2246,
+  "nao_recebi_escrito_antes_da_entrega": 1326,
+  "nao_recebi_depois_da_entrega": 920,
+  "categorias_detrator": [
+   {
+    "categoria": "moveis_escritorio",
+    "avaliacoes": 1260,
+    "pct_nota_1_2": 22.62
+   },
+   {
+    "categoria": "desconhecida",
+    "avaliacoes": 1408,
+    "pct_nota_1_2": 19.32
+   },
+   {
+    "categoria": "cama_mesa_banho",
+    "avaliacoes": 9222,
+    "pct_nota_1_2": 16.56
+   },
+   {
+    "categoria": "moveis_decoracao",
+    "avaliacoes": 6280,
+    "pct_nota_1_2": 16.19
+   },
+   {
+    "categoria": "informatica_acessorios",
+    "avaliacoes": 6630,
+    "pct_nota_1_2": 16.05
+   },
+   {
+    "categoria": "bebes",
+    "avaliacoes": 2811,
+    "pct_nota_1_2": 15.55
+   },
+   {
+    "categoria": "telefonia",
+    "avaliacoes": 4148,
+    "pct_nota_1_2": 15.28
+   },
+   {
+    "categoria": "relogios_presentes",
+    "avaliacoes": 5560,
+    "pct_nota_1_2": 15.16
+   },
+   {
+    "categoria": "automotivo",
+    "avaliacoes": 3861,
+    "pct_nota_1_2": 14.3
+   },
+   {
+    "categoria": "consoles_games",
+    "avaliacoes": 1047,
+    "pct_nota_1_2": 14.23
+   },
+   {
+    "categoria": "eletronicos",
+    "avaliacoes": 2517,
+    "pct_nota_1_2": 13.91
+   },
+   {
+    "categoria": "perfumaria",
+    "avaliacoes": 3134,
+    "pct_nota_1_2": 13.15
+   },
+   {
+    "categoria": "utilidades_domesticas",
+    "avaliacoes": 5780,
+    "pct_nota_1_2": 12.98
+   },
+   {
+    "categoria": "ferramentas_jardim",
+    "avaliacoes": 3448,
+    "pct_nota_1_2": 12.96
+   },
+   {
+    "categoria": "esporte_lazer",
+    "avaliacoes": 7632,
+    "pct_nota_1_2": 12.84
+   },
+   {
+    "categoria": "brinquedos",
+    "avaliacoes": 3837,
+    "pct_nota_1_2": 12.61
+   },
+   {
+    "categoria": "beleza_saude",
+    "avaliacoes": 8736,
+    "pct_nota_1_2": 12.6
+   },
+   {
+    "categoria": "cool_stuff",
+    "avaliacoes": 3570,
+    "pct_nota_1_2": 12.16
+   },
+   {
+    "categoria": "pet_shop",
+    "avaliacoes": 1694,
+    "pct_nota_1_2": 11.51
+   },
+   {
+    "categoria": "fashion_bolsas_e_acessorios",
+    "avaliacoes": 1844,
+    "pct_nota_1_2": 11.5
+   },
+   {
+    "categoria": "papelaria",
+    "avaliacoes": 2275,
+    "pct_nota_1_2": 11.12
+   },
+   {
+    "categoria": "malas_acessorios",
+    "avaliacoes": 1024,
+    "pct_nota_1_2": 9.18
+   }
+  ]
+ },
+ "recuperacao": {
+  "clientes": 96096,
+  "recompra_geral_pct": 3.12,
+  "coorte_clientes": 57510,
+  "recompra_por_experiencia": [
+   {
+    "grupo": "Todos da coorte",
+    "clientes": 57510,
+    "recompra_pct": 4.08
+   },
+   {
+    "grupo": "1º pedido no prazo",
+    "clientes": 51071,
+    "recompra_pct": 4.13
+   },
+   {
+    "grupo": "1º pedido atrasado",
+    "clientes": 4252,
+    "recompra_pct": 3.22
+   },
+   {
+    "grupo": "1ª nota 4 ou 5",
+    "clientes": 43289,
+    "recompra_pct": 4.17
+   },
+   {
+    "grupo": "1ª nota 1 ou 2",
+    "clientes": 8792,
+    "recompra_pct": 3.74
+   }
+  ],
+  "queda_recompra_atraso_pct": 21.94,
+  "dias_ate_2a_compra_mediana": 27.0,
+  "segunda_compra_mesmo_dia": 927,
+  "dias_ate_2a_compra_mediana_sem_mesmo_dia": 74.0,
+  "segunda_compra_ate_90_dias_sem_mesmo_dia_pct": 54.88,
+  "pedidos_experiencia_negativa": 18157,
+  "clientes_experiencia_negativa": 17868,
+  "valor_experiencia_negativa": 3364456.19,
+  "valor_total": 16008872.12,
+  "composicao": {
+   "Atraso e nota 1-2": 4130,
+   "Só nota 1-2": 10364,
+   "Só atraso": 3663
+  }
+ },
+ "rastreabilidade": [
+  {
+   "chave": "log_validos",
+   "valor": 95097,
+   "rotulo": "Pedidos com datas válidas para medir prazo",
+   "tabela": "gold/fct_pedidos",
+   "regra": "sla_valido = verdadeiro"
+  },
+  {
+   "chave": "log_atrasados",
+   "valor": 7793,
+   "rotulo": "Pedidos entregues com atraso",
+   "tabela": "gold/fct_pedidos",
+   "regra": "sla_valido e atrasado"
+  },
+  {
+   "chave": "log_taxa",
+   "valor": 8.19,
+   "rotulo": "Taxa de atraso (%)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "atrasados / pedidos válidos"
+  },
+  {
+   "chave": "log_etapa_t_aprovacao",
+   "valor": {
+    "no prazo": 0.0,
+    "atrasado": 0.0
+   },
+   "rotulo": "Mediana de dias na etapa: Aprovação",
+   "tabela": "gold/fct_pedidos",
+   "regra": "mediana de t_aprovacao por atrasado"
+  },
+  {
+   "chave": "log_etapa_t_handling",
+   "valor": {
+    "no prazo": 1.8,
+    "atrasado": 3.0
+   },
+   "rotulo": "Mediana de dias na etapa: Postagem pelo vendedor",
+   "tabela": "gold/fct_pedidos",
+   "regra": "mediana de t_handling por atrasado"
+  },
+  {
+   "chave": "log_etapa_t_transito",
+   "valor": {
+    "no prazo": 6.9,
+    "atrasado": 23.9
+   },
+   "rotulo": "Mediana de dias na etapa: Transporte",
+   "tabela": "gold/fct_pedidos",
+   "regra": "mediana de t_transito por atrasado"
+  },
+  {
+   "chave": "log_furo_sim",
+   "valor": 24.48,
+   "rotulo": "Taxa de atraso quando o vendedor postou depois do limite (%)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "atrasado entre furou_sla_postagem = verdadeiro"
+  },
+  {
+   "chave": "log_furo_nao",
+   "valor": 6.56,
+   "rotulo": "Taxa de atraso quando o vendedor postou dentro do limite (%)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "atrasado entre furou_sla_postagem = falso"
+  },
+  {
+   "chave": "log_furo_n",
+   "valor": 8694,
+   "rotulo": "Pedidos postados depois do limite do vendedor",
+   "tabela": "gold/fct_pedidos",
+   "regra": "furou_sla_postagem (data de postagem > shipping_limit_date)"
+  },
+  {
+   "chave": "log_furo_share",
+   "valor": 27.31,
+   "rotulo": "Atrasos em que o vendedor também postou depois do limite (%)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "furou_sla_postagem entre os atrasados"
+  },
+  {
+   "chave": "log_inter_nao",
+   "valor": 6.13,
+   "rotulo": "Taxa de atraso, vendedor e cliente no mesmo estado (%)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "interestadual = falso"
+  },
+  {
+   "chave": "log_inter_sim",
+   "valor": 9.35,
+   "rotulo": "Taxa de atraso, vendedor e cliente em estados diferentes (%)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "interestadual = verdadeiro"
+  },
+  {
+   "chave": "log_mensal",
+   "valor": "série",
+   "rotulo": "Taxa de atraso por mês de compra",
+   "tabela": "gold/fct_pedidos",
+   "regra": "sla_valido, sem meses parciais, agrupado por ano_mes"
+  },
+  {
+   "chave": "log_estados",
+   "valor": "série",
+   "rotulo": "Taxa de atraso por estado do cliente",
+   "tabela": "gold/fct_pedidos",
+   "regra": "sla_valido, estados com pelo menos 300 pedidos"
+  },
+  {
+   "chave": "log_sellers",
+   "valor": 2948,
+   "rotulo": "Vendedores principais com pedidos válidos",
+   "tabela": "gold/fct_pedidos",
+   "regra": "seller_id = vendedor do item de maior preço do pedido"
+  },
+  {
+   "chave": "log_sellers_50",
+   "valor": 102,
+   "rotulo": "Vendedores que somam metade dos atrasos",
+   "tabela": "gold/fct_pedidos",
+   "regra": "ordenar vendedores por nº de atrasos e acumular até 50%"
+  },
+  {
+   "chave": "log_sellers_50_pct",
+   "valor": 3.46,
+   "rotulo": "Esses vendedores sobre o total (%)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "k50 / vendedores"
+  },
+  {
+   "chave": "log_cat_min",
+   "valor": 6.23,
+   "rotulo": "Menor taxa de atraso entre categorias grandes (%)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "categorias com pelo menos 1000 pedidos"
+  },
+  {
+   "chave": "log_cat_max",
+   "valor": 9.9,
+   "rotulo": "Maior taxa de atraso entre categorias grandes (%)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "categorias com pelo menos 1000 pedidos"
+  },
+  {
+   "chave": "log_andamento",
+   "valor": 1729,
+   "rotulo": "Pedidos ainda em andamento no recorte da base",
+   "tabela": "gold/fct_pedidos",
+   "regra": "order_status em shipped, invoiced, processing, created, approved"
+  },
+  {
+   "chave": "rev_notas",
+   "valor": "série",
+   "rotulo": "Avaliações por nota e % com comentário",
+   "tabela": "silver/reviews",
+   "regra": "uma avaliação por pedido (a mais recente)"
+  },
+  {
+   "chave": "rev_neg",
+   "valor": 10839,
+   "rotulo": "Avaliações nota 1 ou 2 com comentário",
+   "tabela": "silver/reviews + gold/fct_pedidos",
+   "regra": "review_score <= 2 e tem_comentario"
+  },
+  {
+   "chave": "rev_neg_prazo",
+   "valor": 57.82,
+   "rotulo": "Negativas com comentário de pedidos entregues no prazo (%)",
+   "tabela": "silver/reviews + gold/fct_pedidos",
+   "regra": "situação = no prazo (sla_valido e não atrasado)"
+  },
+  {
+   "chave": "rev_neg_atraso",
+   "valor": 26.35,
+   "rotulo": "Negativas com comentário de pedidos atrasados (%)",
+   "tabela": "silver/reviews + gold/fct_pedidos",
+   "regra": "situação = atrasado"
+  },
+  {
+   "chave": "rev_temas",
+   "valor": "série",
+   "rotulo": "Comentários com palavras-chave de cada tema (exploratório)",
+   "tabela": "silver/reviews + gold/fct_pedidos",
+   "regra": "expressões regulares em TEMAS; um comentário pode cair em mais de um tema"
+  },
+  {
+   "chave": "rev_sem_tema",
+   "valor": 3411,
+   "rotulo": "Comentários sem nenhuma palavra-chave",
+   "tabela": "silver/reviews + gold/fct_pedidos",
+   "regra": "nenhum padrão de TEMAS encontrado"
+  },
+  {
+   "chave": "rev_sem_tema_pct",
+   "valor": 31.47,
+   "rotulo": "Comentários sem nenhuma palavra-chave (%)",
+   "tabela": "silver/reviews + gold/fct_pedidos",
+   "regra": "sem tema / negativas com comentário"
+  },
+  {
+   "chave": "rev_nr_entregue",
+   "valor": 2246,
+   "rotulo": "Comentários 'não recebi' em pedido registrado como entregue",
+   "tabela": "silver/reviews + gold/fct_pedidos",
+   "regra": "tema Produto não recebido e entregue"
+  },
+  {
+   "chave": "rev_nr_antes",
+   "valor": 1326,
+   "rotulo": "Desses, avaliação feita antes da data de entrega registrada",
+   "tabela": "silver/reviews + gold/fct_pedidos",
+   "regra": "review_creation_date < order_delivered_customer_date"
+  },
+  {
+   "chave": "rev_nr_depois",
+   "valor": 920,
+   "rotulo": "Desses, avaliação feita no dia ou depois da entrega registrada",
+   "tabela": "silver/reviews + gold/fct_pedidos",
+   "regra": "review_creation_date >= order_delivered_customer_date"
+  },
+  {
+   "chave": "rev_cat",
+   "valor": "série",
+   "rotulo": "% de notas 1 ou 2 por categoria",
+   "tabela": "gold/fct_pedidos",
+   "regra": "categorias com pelo menos 1000 avaliações"
+  },
+  {
+   "chave": "rec_clientes",
+   "valor": 96096,
+   "rotulo": "Clientes únicos",
+   "tabela": "gold/fct_pedidos",
+   "regra": "customer_unique_id distintos"
+  },
+  {
+   "chave": "rec_geral",
+   "valor": 3.12,
+   "rotulo": "Clientes com mais de uma compra (%)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "clientes com 2+ pedidos / clientes"
+  },
+  {
+   "chave": "rec_coorte_n",
+   "valor": 57510,
+   "rotulo": "Clientes da coorte (1ª compra antes de 2018-03-01)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "primeiro pedido de cada customer_unique_id"
+  },
+  {
+   "chave": "rec_Todos da coorte",
+   "valor": 4.08,
+   "rotulo": "Recompra (%): Todos da coorte",
+   "tabela": "gold/fct_pedidos",
+   "regra": "coorte; grupo 'Todos da coorte' definido pelo 1º pedido"
+  },
+  {
+   "chave": "rec_1º pedido no prazo",
+   "valor": 4.13,
+   "rotulo": "Recompra (%): 1º pedido no prazo",
+   "tabela": "gold/fct_pedidos",
+   "regra": "coorte; grupo '1º pedido no prazo' definido pelo 1º pedido"
+  },
+  {
+   "chave": "rec_1º pedido atrasado",
+   "valor": 3.22,
+   "rotulo": "Recompra (%): 1º pedido atrasado",
+   "tabela": "gold/fct_pedidos",
+   "regra": "coorte; grupo '1º pedido atrasado' definido pelo 1º pedido"
+  },
+  {
+   "chave": "rec_1ª nota 4 ou 5",
+   "valor": 4.17,
+   "rotulo": "Recompra (%): 1ª nota 4 ou 5",
+   "tabela": "gold/fct_pedidos",
+   "regra": "coorte; grupo '1ª nota 4 ou 5' definido pelo 1º pedido"
+  },
+  {
+   "chave": "rec_1ª nota 1 ou 2",
+   "valor": 3.74,
+   "rotulo": "Recompra (%): 1ª nota 1 ou 2",
+   "tabela": "gold/fct_pedidos",
+   "regra": "coorte; grupo '1ª nota 1 ou 2' definido pelo 1º pedido"
+  },
+  {
+   "chave": "rec_queda",
+   "valor": 21.94,
+   "rotulo": "Recompra menor quando o 1º pedido atrasa (%)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "1 - recompra(atrasado) / recompra(no prazo)"
+  },
+  {
+   "chave": "rec_dias_med",
+   "valor": 27.0,
+   "rotulo": "Dias até a 2ª compra (mediana, todos)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "2º pedido - 1º pedido"
+  },
+  {
+   "chave": "rec_mesmo_dia",
+   "valor": 927,
+   "rotulo": "2ª compra no mesmo dia da 1ª",
+   "tabela": "gold/fct_pedidos",
+   "regra": "diferença de 0 dias"
+  },
+  {
+   "chave": "rec_dias_med2",
+   "valor": 74.0,
+   "rotulo": "Dias até a 2ª compra (mediana, sem compras no mesmo dia)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "2º pedido - 1º pedido, > 0 dias"
+  },
+  {
+   "chave": "rec_90d",
+   "valor": 54.88,
+   "rotulo": "2ª compra em até 90 dias (%, sem mesmo dia)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "entre quem recomprou em outro dia"
+  },
+  {
+   "chave": "rec_alvo_ped",
+   "valor": 18157,
+   "rotulo": "Pedidos com experiência negativa (atraso ou nota 1-2)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "review_score <= 2 ou (sla_valido e atrasado)"
+  },
+  {
+   "chave": "rec_alvo_cli",
+   "valor": 17868,
+   "rotulo": "Clientes com experiência negativa",
+   "tabela": "gold/fct_pedidos",
+   "regra": "customer_unique_id distintos nesses pedidos"
+  },
+  {
+   "chave": "rec_alvo_valor",
+   "valor": 3364456.19,
+   "rotulo": "Valor pago nesses pedidos (R$)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "soma de valor_pago"
+  },
+  {
+   "chave": "rec_valor_total",
+   "valor": 16008872.12,
+   "rotulo": "Valor pago total (R$)",
+   "tabela": "gold/fct_pedidos",
+   "regra": "soma de valor_pago"
+  },
+  {
+   "chave": "rec_ambos",
+   "valor": 4130,
+   "rotulo": "Pedidos com atraso e nota 1-2",
+   "tabela": "gold/fct_pedidos",
+   "regra": "as duas condições"
+  },
+  {
+   "chave": "rec_so_nota",
+   "valor": 10364,
+   "rotulo": "Pedidos só com nota 1-2",
+   "tabela": "gold/fct_pedidos",
+   "regra": "nota baixa sem atraso medido"
+  },
+  {
+   "chave": "rec_so_atraso",
+   "valor": 3663,
+   "rotulo": "Pedidos só com atraso",
+   "tabela": "gold/fct_pedidos",
+   "regra": "atraso sem nota baixa"
+  }
+ ]
+}

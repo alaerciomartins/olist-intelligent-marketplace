@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que o dataset da Olist está nos dizendo?</title>
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+
+<div class="topo">
+  <div class="folha">
+    <div class="ident">O dataset da Olist <span>· leitura dos dados</span></div>
+    <div class="acoes">
+      <button class="botao" id="btn-tema">Tema</button>
+      <button class="botao" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="folha">
+
+<!-- ================================================================= CAPA -->
+<header class="capa">
+  <div class="selo">Tech Challenge · Agentic AI · Fase 1</div>
+  <h1>O que o dataset da Olist está nos dizendo?</h1>
+  <p class="sub">
+    Antes de propor qualquer solução, precisamos concordar sobre o que os dados
+    mostram. Este documento abre os <b id="c-arquivos">—</b> arquivos do dataset,
+    explica o que tem dentro de cada um e responde <b>onze perguntas</b> sobre a
+    operação da empresa — uma por vez, com um gráfico cada.
+  </p>
+  <div class="faixa">
+    <div>Base: <b id="c-pedidos">—</b></div>
+    <div>Período: <b id="c-periodo">—</b></div>
+    <div>Total de registros: <b id="c-registros">—</b></div>
+    <div>Atualizado em <b id="c-gerado">—</b></div>
+  </div>
+</header>
+
+<!-- ============================================== 0. O QUE É UM DATASET -->
+<section class="q" id="s0">
+  <div class="numero-pergunta">COMECE POR AQUI</div>
+  <h2>O que é esse tal de dataset?</h2>
+
+  <p class="resposta-curta">
+    São <b id="z-arquivos">—</b> planilhas de texto que, juntas, registram tudo
+    o que aconteceu na Olist entre 2016 e 2018. Elas se conectam por códigos,
+    como as abas de uma planilha grande.
+  </p>
+
+  <p>
+    Pense no arquivo de uma loja de verdade. Existe um caderno de vendas, um
+    cadastro de produtos, uma lista de clientes, o controle de entregas e as
+    reclamações recebidas. <strong>Ninguém guarda tudo isso numa folha só</strong>
+    — ficaria impossível de atualizar. Guardamos em cadernos separados, e cada
+    venda anotada tem um número que permite achar o resto.
+  </p>
+  <p>
+    O dataset da Olist é exatamente isso. Cada arquivo é um caderno. O código do
+    pedido é o número que amarra tudo: com ele, saímos da compra para os produtos,
+    dos produtos para o vendedor, da compra para o cliente e da compra para a
+    avaliação que ele deixou.
+  </p>
+
+  <div class="cartoes" id="cartoes-tamanho"></div>
+
+  <div class="atencao-box">
+    <b class="rot">Uma coisa importante antes de seguir</b>
+    <p>
+      Os dados são <strong>reais, mas anonimizados</strong>. Não existe nome,
+      e-mail, telefone nem endereço completo de ninguém. Cada pessoa virou um
+      código embaralhado de 32 caracteres. Isso não atrapalha a análise: podemos
+      saber que o cliente <code>861eff4711…</code> comprou duas vezes e mora em
+      São Paulo, sem nunca saber quem ele é.
+    </p>
+  </div>
+</section>
+
+<!-- ======================================== 1. OS ARQUIVOS, UM A UM -->
+<section class="q" id="s1">
+  <div class="numero-pergunta">OS ARQUIVOS</div>
+  <h2>O que tem dentro de cada arquivo</h2>
+
+  <p class="resposta-curta">
+    Três arquivos concentram quase toda a análise: <b>Pedidos</b>,
+    <b>Itens dos pedidos</b> e <b>Avaliações</b>. Os outros seis servem para
+    dar contexto a esses três.
+  </p>
+
+  <h3>Como eles se conectam</h3>
+  <figure>
+    <div class="grafico" id="g-mapa"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Siga as setas a partir de <strong>Pedidos</strong>, no centro. Cada seta
+        mostra por qual código um arquivo se liga ao outro. Onde está escrito
+        <strong>"1 para muitos"</strong>, significa que uma linha de um lado
+        corresponde a várias do outro — por exemplo, um pedido com três produtos
+        vira três linhas no arquivo de itens. Essa é a origem da maior parte das
+        confusões de contagem.
+      </div>
+    </div>
+  </figure>
+
+  <h3>Ficha de cada arquivo</h3>
+  <p class="sub-g">Clique em qualquer um para ver as colunas explicadas e duas linhas reais de exemplo.</p>
+  <div class="arquivos" id="fichas"></div>
+
+  <p class="nota-pe">
+    A coluna "vazios" em cada ficha mostra quanto daquele campo vem em branco.
+    Campo vazio quase sempre tem significado: avaliação sem comentário é cliente
+    que não quis escrever; data de entrega vazia é pedido que não chegou.
+  </p>
+</section>
+
+<!-- ============================================== VISÃO GERAL — O FUNIL -->
+<section class="q" id="funil">
+  <div class="numero-pergunta">VISÃO GERAL</div>
+  <h2>De 100 pedidos, quantos terminam bem?</h2>
+
+  <p class="resposta-curta">
+    Praticamente todos chegam. Mas só <b id="fu-fim">—</b> chegam no prazo
+    <em>e</em> deixam o cliente satisfeito.
+  </p>
+
+  <p>
+    Esta é a leitura mais rápida do painel inteiro. Acompanhe um pedido do
+    momento da compra até a avaliação do cliente, e veja onde a operação perde
+    gente pelo caminho.
+  </p>
+
+  <figure>
+    <div class="titulo-g">A jornada de um pedido</div>
+    <div class="sub-g">Dos <span id="fu-total">—</span> pedidos do período, quantos passam por cada etapa</div>
+    <div class="grafico" id="g-funil"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Cada barra é uma etapa, e o comprimento mostra quantos pedidos chegaram
+        até ali. O texto em vermelho entre as barras é
+        <strong>quanto se perde naquela passagem</strong>. Repare que as
+        três primeiras quedas são pequenas — o problema não está em entregar.
+        As duas últimas é que doem.
+      </div>
+    </div>
+  </figure>
+
+  <div class="atencao-box">
+    <b class="rot">As duas quedas que importam</b>
+    <p>
+      Entregar, a Olist entrega: <b id="fu-entrega">—</b> dos pedidos chegam ao
+      cliente. A primeira queda grande é <strong>chegar no prazo</strong>, que
+      custa <b id="fu-perda-prazo">—</b> pedidos. A segunda, maior ainda, é
+      <strong>deixar o cliente satisfeito mesmo tendo chegado no prazo</strong>:
+      outros <b id="fu-perda-nota">—</b> pedidos chegaram na data combinada e
+      ainda assim receberam nota 3 ou menos.
+    </p>
+    <p>
+      Essa segunda queda é a mais interessante do painel, porque mostra que
+      <strong>pontualidade não é suficiente</strong>. Tem alguma coisa além do
+      prazo incomodando o cliente — e é aí que entram as reclamações escritas,
+      na Pergunta 9.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================== PERGUNTA 1 — TAMANHO -->
+<section class="q" id="p1">
+  <div class="numero-pergunta">PERGUNTA 1</div>
+  <h2>De que tamanho é essa operação?</h2>
+
+  <p class="resposta-curta">
+    Quase <b id="p1-pedidos">—</b> pedidos em dois anos, de
+    <b id="p1-clientes">—</b> clientes diferentes, atendidos por
+    <b id="p1-vendedores">—</b> vendedores.
+  </p>
+
+  <div class="numerao" id="num-tamanho"></div>
+
+  <p>
+    Para dar escala: são cerca de <b id="p1-dia">—</b> pedidos por dia, em média,
+    ao longo de todo o período. A Olist não vende nada diretamente — ela conecta
+    esses <span id="p1-vendedores-2">—</span> lojistas aos grandes sites de
+    compra. Por isso o número de vendedores é pequeno perto do de clientes.
+  </p>
+
+  <div class="cartoes" id="cartoes-alcance"></div>
+</section>
+
+<!-- ============================================== PERGUNTA 2 — QUANDO -->
+<section class="q" id="p2">
+  <div class="numero-pergunta">PERGUNTA 2</div>
+  <h2>Quando isso aconteceu, e a empresa estava crescendo?</h2>
+
+  <p class="resposta-curta">
+    Crescimento forte e contínuo até o fim de 2017, e depois um patamar estável
+    de cerca de <b id="p2-patamar">—</b> pedidos por mês ao longo de 2018.
+  </p>
+
+  <figure>
+    <div class="titulo-g">Pedidos por mês</div>
+    <div class="sub-g">Todo o período do dataset, de setembro de 2016 a outubro de 2018</div>
+    <div class="grafico" id="g-tempo"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Cada ponto é um mês; quanto mais alto, mais pedidos. As barras mais
+        claras nas pontas são <strong>meses incompletos</strong> — o dataset
+        começa no meio de setembro de 2016 e termina no meio de outubro de 2018,
+        então esses meses parecem ter caído, mas só foram cortados pela metade.
+        Ignore as pontas ao avaliar a tendência.
+      </div>
+    </div>
+  </figure>
+
+  <div class="atencao-box">
+    <b class="rot">O pico de novembro de 2017</b>
+    <p>
+      Aquele salto isolado é a <strong>Black Friday</strong>. Vale guardar esse
+      mês: ele reaparece em quase todas as perguntas seguintes, sempre como o
+      pior momento da operação. É o único evento do dataset em que dá para ver,
+      com clareza, o que acontece quando o volume dobra de repente.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================ PERGUNTA 3 — O QUE COMPRAM -->
+<section class="q" id="p3">
+  <div class="numero-pergunta">PERGUNTA 3</div>
+  <h2>O que as pessoas compram?</h2>
+
+  <p class="resposta-curta">
+    Produtos de casa e de uso pessoal. <b id="p3-top3">—</b> das vendas estão em
+    apenas três categorias, e as <b id="p3-cat">—</b> categorias restantes se
+    dividem o resto.
+  </p>
+
+  <figure>
+    <div class="titulo-g">As 12 categorias mais vendidas</div>
+    <div class="sub-g">Por quantidade de itens vendidos no período</div>
+    <div class="grafico" id="g-categorias"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        A barra mostra quantos itens daquela categoria foram vendidos. Passe o
+        mouse por cima de qualquer barra para ver também o faturamento, a nota
+        média dos clientes e o tempo de entrega daquela categoria —
+        <strong>nem sempre a categoria que mais vende é a que deixa o cliente
+        mais satisfeito</strong>.
+      </div>
+    </div>
+  </figure>
+
+  <div class="atencao-box">
+    <b class="rot">Repare nisto</b>
+    <p id="p3-nota">—</p>
+  </div>
+</section>
+
+<!-- ============================================= PERGUNTA 4 — QUANTO GASTAM -->
+<section class="q" id="p4">
+  <div class="numero-pergunta">PERGUNTA 4</div>
+  <h2>Quanto as pessoas gastam, e como pagam?</h2>
+
+  <p class="resposta-curta">
+    Compra pequena e única: ticket médio de <b id="p4-ticket">—</b>, e
+    <b id="p4-umitem">—</b> dos pedidos têm um único produto.
+  </p>
+
+  <figure>
+    <div class="titulo-g">Quanto custa um pedido</div>
+    <div class="sub-g">Distribuição dos pedidos por faixa de valor pago</div>
+    <div class="grafico" id="g-preco"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Cada barra é uma faixa de preço, e a altura mostra quantos pedidos caem
+        nela. A maior parte está à esquerda: <strong>são compras baratas</strong>.
+        Isso importa porque, quando um pedido desses dá problema, o custo de
+        resolver pode passar do valor da própria compra.
+      </div>
+    </div>
+  </figure>
+
+  <figure>
+    <div class="titulo-g">Como pagam</div>
+    <div class="sub-g">Forma de pagamento escolhida pelo cliente</div>
+    <div class="grafico" id="g-pagamento"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Cartão de crédito domina, e o parcelamento é comum mesmo em compras
+        baratas. O boleto aparece em segundo lugar — e tem uma consequência
+        operacional: <strong>boleto demora a ser compensado</strong>, então o
+        pedido fica parado antes mesmo de alguém separar o produto.
+      </div>
+    </div>
+  </figure>
+</section>
+
+<!-- ============================================= PERGUNTA 5 — GEOGRAFIA -->
+<section class="q" id="p5">
+  <div class="numero-pergunta">PERGUNTA 5</div>
+  <h2>De onde sai o produto, e para onde ele vai?</h2>
+
+  <p class="resposta-curta">
+    Sai de São Paulo e vai para o Brasil inteiro:
+    <b id="p5-sellers-sp">—</b> dos vendedores estão em SP, e
+    <b id="p5-inter">—</b> dos pedidos cruzam uma fronteira de estado.
+  </p>
+
+  <figure>
+    <div class="titulo-g">O Brasil da Olist, desenhado pelos próprios pedidos</div>
+    <div class="sub-g">
+      Cada ponto é um lugar onde houve venda. O tamanho mostra o volume.
+      Nenhum mapa foi importado de fora — este contorno é o dado.
+    </div>
+    <div class="grafico" id="g-mapa-duplo"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Compare os dois lados. À direita, os clientes: espalhados pelo país
+        inteiro, com concentração no Sudeste. À esquerda, os vendedores:
+        <strong>um borrão em São Paulo e quase nada no resto</strong>. Essa
+        assimetria é a explicação de quase tudo que vem a seguir — quem compra
+        longe está comprando de alguém que está longe.
+      </div>
+    </div>
+  </figure>
+
+  <figure>
+    <div class="titulo-g">Onde a entrega atrasa</div>
+    <div class="sub-g">
+      Mesmo mapa, agora pintado pela taxa de atraso. Só regiões com pelo menos
+      40 pedidos, para uma região pequena não distorcer a cor.
+    </div>
+    <div class="grafico" id="g-mapa-atraso"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Quanto mais escuro o ponto, maior a proporção de pedidos que chegaram
+        depois da data prometida. Siga a cor do Sul para o Norte: ela
+        <strong>escurece conforme sobe o mapa</strong>. Não é coincidência nem
+        azar regional — é distância, e a Pergunta 7 mostra o que a empresa fez
+        (ou deixou de fazer) a respeito.
+      </div>
+    </div>
+  </figure>
+
+  <figure>
+    <div class="titulo-g">Para onde vão os pedidos</div>
+    <div class="sub-g">Os 10 estados que mais compram</div>
+    <div class="grafico" id="g-destino"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        A barra mostra quantos pedidos foram para cada estado. Passe o mouse
+        para ver o tempo médio de entrega de cada um —
+        <strong>a diferença entre o primeiro e o último da lista é de mais de
+        uma semana</strong>. Guarde isso para a Pergunta 7.
+      </div>
+    </div>
+  </figure>
+
+  <p>
+    Essa concentração explica muita coisa adiante. Um produto que sai de São
+    Paulo para outro bairro de São Paulo é uma operação; o mesmo produto saindo
+    para o Norte ou o Nordeste é outra completamente diferente, com o dobro ou o
+    triplo do tempo de estrada — e a Olist promete um prazo nos dois casos.
+  </p>
+</section>
+
+<!-- ============================================== PERGUNTA 6 — TEMPO -->
+<section class="q" id="p6">
+  <div class="numero-pergunta">PERGUNTA 6</div>
+  <h2>Quanto tempo demora para o produto chegar?</h2>
+
+  <p class="resposta-curta">
+    Metade dos pedidos chega em até <b id="p6-mediana">—</b> dias. Mas existe
+    uma cauda longa: alguns levam mais de um mês.
+  </p>
+
+  <figure>
+    <div class="titulo-g">Da compra até a porta do cliente</div>
+    <div class="sub-g">Quantos pedidos levaram cada intervalo de tempo</div>
+    <div class="grafico" id="g-prazo"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        O eixo de baixo é o tempo de entrega; a altura da barra é quantos pedidos
+        levaram aquele tempo. O "monte" fica entre 5 e 10 dias — é o
+        comportamento normal da operação. O que interessa é a
+        <strong>cauda à direita</strong>: ela é pequena em quantidade, mas é de
+        onde vem quase toda reclamação.
+      </div>
+    </div>
+  </figure>
+
+  <div class="numerao neutro" id="num-tempo"></div>
+
+  <p class="nota-pe">
+    Por que mostramos a mediana e não só a média: a média deste conjunto é
+    puxada para cima pelos casos extremos e acaba descrevendo mal a experiência
+    típica. "Metade chega em até <span id="p6-mediana-2">—</span> dias" é uma
+    frase verdadeira sobre a maioria das pessoas; a média, aqui, não é.
+  </p>
+</section>
+
+<!-- ============================================== PERGUNTA 7 — SLA -->
+<section class="q" id="p7">
+  <div class="numero-pergunta">PERGUNTA 7</div>
+  <h2>A Olist cumpre o prazo que promete?</h2>
+
+  <p class="resposta-curta">
+    Cumpre em <b id="p7-prazo">—</b> dos casos. Mas há um detalhe no
+    <em>jeito</em> como ela cumpre.
+  </p>
+
+  <figure>
+    <div class="titulo-g">De cada 100 pedidos entregues…</div>
+    <div class="sub-g">Cada quadradinho representa 1 pedido em 100</div>
+    <div class="grafico" id="g-waffle-sla"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        São 100 quadradinhos, cada um valendo 1% dos pedidos. Conte os
+        vermelhos: é essa a proporção que chega depois da data prometida. Parece
+        pouco — e é, em porcentagem. Em quantidade, são
+        <strong><span id="p7-qtd">—</span> pedidos</strong> no período, ou cerca
+        de <strong><span id="p7-dia">—</span> clientes por dia</strong>
+        esperando além do combinado. E quando atrasa, atrasa em média
+        <strong><span id="p7-quanto">—</span> dias</strong>.
+      </div>
+    </div>
+  </figure>
+
+  <h3>O detalhe: a promessa tem uma folga enorme</h3>
+
+  <figure>
+    <div class="titulo-g">Prazo prometido contra entrega real</div>
+    <div class="sub-g">Média em dias, considerando os pedidos entregues</div>
+    <div class="grafico" id="g-promessa"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        A barra de cima é o prazo que a Olist promete ao cliente na hora da
+        compra. A de baixo é quanto a entrega realmente leva. A diferença entre
+        as duas é <strong>folga embutida na promessa</strong>: promete-se muito
+        mais tempo do que se costuma levar, e é assim que o indicador de "no
+        prazo" fica alto.
+      </div>
+    </div>
+  </figure>
+
+  <div class="atencao-box">
+    <b class="rot">Por que isso é um problema, e não uma esperteza</b>
+    <p>
+      Prometer <span id="p7-prometido">—</span> dias e entregar em
+      <span id="p7-real">—</span> faz a Olist bater a meta quase sempre. Só que o
+      cliente não compara a entrega com a promessa interna: ele compara com o
+      que espera de uma compra online. <strong>Um prazo de quase um mês já
+      afasta a venda antes dela acontecer</strong>, e quem compra assim mesmo
+      chega com a paciência curta.
+    </p>
+  </div>
+
+  <h3>E tem um problema maior: a folga está no lugar errado</h3>
+
+  <p>
+    Aquela folga média de <b id="mg-folga">—</b> dias não é distribuída por
+    igual. Fomos olhar estado por estado, e o resultado é o contrário do que
+    seria razoável.
+  </p>
+
+  <figure>
+    <div class="titulo-g">Quanta margem de segurança cada estado recebe</div>
+    <div class="sub-g">
+      Folga em relação ao tempo real de entrega. 100% significa prometer o dobro
+      do que se leva. Estados com 300 pedidos ou mais.
+    </div>
+    <div class="grafico" id="g-folga"></div>
+  </figure>
+
+  <figure>
+    <div class="titulo-g">E quanto cada estado atrasa</div>
+    <div class="sub-g">Os mesmos estados, exatamente na mesma ordem do gráfico de cima</div>
+    <div class="grafico" id="g-atraso-uf"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        São dois gráficos com os estados <strong>na mesma ordem</strong>. O de
+        cima desce da esquerda para a direita; o de baixo sobe. Essa inversão é
+        o achado: <strong>quanto menos margem o estado recebe, mais ele
+        atrasa</strong>. E a margem menor está justamente nas rotas mais longas
+        e mais imprevisíveis — exatamente onde ela precisaria ser maior.
+      </div>
+    </div>
+  </figure>
+
+  <div class="numerao" id="num-margem"></div>
+
+  <div class="atencao-box">
+    <b class="rot">O que isso significa na prática</b>
+    <p>
+      <b id="mg-melhor-uf">—</b> recebe <b id="mg-melhor-folga">—</b> de margem
+      e atrasa <b id="mg-melhor-atraso">—</b> das vezes.
+      <b id="mg-pior-uf">—</b> recebe <b id="mg-pior-folga">—</b> e atrasa
+      <b id="mg-pior-atraso">—</b>. É <b id="mg-razao">—</b> vezes menos margem
+      para a operação mais difícil do país.
+    </p>
+    <p>
+      Importante separar duas coisas que parecem iguais: <strong>o prazo
+      prometido acompanha a distância</strong> — para o Norte se promete mais
+      dias que para São Paulo, e a relação é forte. O que não acompanha é a
+      <strong>margem de erro</strong>. É como dar a um motorista estreante o
+      mesmo tempo de sobra que se dá a um experiente, numa estrada pior.
+    </p>
+  </div>
+
+  <p class="nota-pe">
+    Como medimos: para cada estado, comparamos o prazo médio prometido com o
+    tempo médio que a entrega de fato levou. A folga é a diferença, expressa
+    como percentual do tempo real — assim um estado que leva 9 dias e um que
+    leva 24 ficam comparáveis. A relação entre margem e atraso tem correlação de
+    <b id="mg-corr">—</b>, numa escala em que −1 seria perfeita.
+  </p>
+</section>
+
+<!-- ============================================== PERGUNTA 8 — ONDE DEMORA -->
+<section class="q" id="p8">
+  <div class="numero-pergunta">PERGUNTA 8</div>
+  <h2>Nesse tempo todo, onde o produto fica parado?</h2>
+
+  <p class="resposta-curta">
+    A maior parte do tempo o produto está <b>na estrada</b>, com a
+    transportadora: <b id="p8-transito">—</b> do total.
+  </p>
+
+  <figure>
+    <div class="titulo-g">A viagem de um pedido, por etapa</div>
+    <div class="sub-g">Quanto cada etapa consome do tempo total, e de quem é a responsabilidade</div>
+    <div class="grafico" id="g-etapas"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        A barra inteira é o tempo total de uma entrega, dividido nas três etapas
+        pelas quais o pedido passa. Embaixo de cada pedaço está
+        <strong>quem responde por aquela etapa</strong>. É a pergunta mais
+        importante deste painel: não adianta cobrar quem não controla o tempo.
+      </div>
+    </div>
+  </figure>
+
+  <div class="cartoes" id="cartoes-etapas"></div>
+
+  <p>
+    A leitura prática: a aprovação do pagamento é instantânea e não há o que
+    melhorar ali. O trecho na transportadora é o maior, mas a Olist não dirige o
+    caminhão — mexer nele significa renegociar contrato ou mudar de parceiro. Já
+    o tempo que o <strong>vendedor</strong> leva para separar e postar o produto
+    é a etapa do meio, e é a única em que existe um prazo combinado por contrato
+    e verificável pedido a pedido.
+  </p>
+</section>
+
+<!-- ============================================ PERGUNTA 9 — SATISFAÇÃO -->
+<section class="q" id="p9">
+  <div class="numero-pergunta">PERGUNTA 9</div>
+  <h2>O cliente está satisfeito?</h2>
+
+  <p class="resposta-curta">
+    No geral sim — nota média <b id="p9-media">—</b>. Mas a distribuição é
+    partida: a maioria dá 5, e um grupo relevante dá 1.
+  </p>
+
+  <figure>
+    <div class="titulo-g">Como os clientes avaliam</div>
+    <div class="sub-g">Quantidade de avaliações em cada nota, de 1 a 5</div>
+    <div class="grafico" id="g-notas"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Repare que não há um "monte" no meio: quase ninguém dá nota 2, 3 ou 4.
+        <strong>Ou a pessoa ficou satisfeita e dá 5, ou ficou irritada e dá 1.</strong>
+        Uma média de <span id="p9-media-2">—</span> esconde isso completamente —
+        é por essa razão que olhamos a distribuição, e não só a média.
+      </div>
+    </div>
+  </figure>
+
+  <h3>Quem escreve, e quem só dá a nota</h3>
+
+  <figure>
+    <div class="titulo-g">De cada 100 avaliações…</div>
+    <div class="sub-g">Quantas vêm com um comentário escrito</div>
+    <div class="grafico" id="g-waffle-texto"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Menos da metade dos clientes escreve alguma coisa. Mas quem escreve
+        costuma ser quem está insatisfeito — e são justamente esses comentários
+        que contêm o <strong>motivo</strong> do problema. São
+        <strong><span id="p9-negativos">—</span> reclamações com texto</strong>,
+        hoje sem ninguém lendo uma por uma.
+      </div>
+    </div>
+  </figure>
+</section>
+
+<!-- ============================================ PERGUNTA 10 — O QUE DERRUBA -->
+<section class="q" id="p10">
+  <div class="numero-pergunta">PERGUNTA 10</div>
+  <h2>O que derruba a nota do cliente?</h2>
+
+  <p class="resposta-curta">
+    O atraso. Quem recebe no prazo dá <b id="p10-prazo">—</b>; quem recebe
+    atrasado dá <b id="p10-atraso">—</b>.
+  </p>
+
+  <figure>
+    <div class="titulo-g">A mesma empresa, duas experiências</div>
+    <div class="sub-g">Nota média conforme o pedido chegou dentro ou fora do prazo prometido</div>
+    <div class="grafico" id="g-impacto"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Duas barras, duas situações. É a comparação mais direta do painel: nada
+        mais que medimos separa tanto um cliente satisfeito de um insatisfeito
+        quanto <strong>o pedido ter chegado na data prometida ou não</strong>.
+      </div>
+    </div>
+  </figure>
+
+  <h3>E a queda não é suave</h3>
+
+  <figure>
+    <div class="titulo-g">Nota média conforme o tamanho do atraso</div>
+    <div class="sub-g">Da entrega adiantada até o atraso de mais de 15 dias</div>
+    <div class="grafico" id="g-penhasco"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Siga as barras da esquerda para a direita. Enquanto o pedido chega
+        adiantado ou com poucos dias de atraso, a nota mal se mexe. Entre a
+        barra amarela e a vermelha seguinte, ela <strong>despenca</strong>. Ou
+        seja: existe um ponto de virada, e ele é por volta do
+        <strong>terceiro dia de atraso</strong>. Antes dele o cliente reclama mas
+        perdoa; depois, não.
+      </div>
+    </div>
+  </figure>
+</section>
+
+<!-- ============================================ PERGUNTA 11 — RECOMPRA -->
+<section class="q" id="p11">
+  <div class="numero-pergunta">PERGUNTA 11</div>
+  <h2>Os clientes voltam a comprar?</h2>
+
+  <p class="resposta-curta">
+    Quase não. Apenas <b id="p11-taxa">—</b> dos clientes compraram mais de uma
+    vez no período inteiro.
+  </p>
+
+  <figure>
+    <div class="titulo-g">De cada 100 clientes…</div>
+    <div class="sub-g">Quantos voltaram a comprar</div>
+    <div class="grafico" id="g-waffle-recompra"></div>
+    <div class="como-ler">
+      <div>
+        <b>Como ler</b>
+        Praticamente todos os quadradinhos são da mesma cor: cliente que comprou
+        uma vez e não voltou. Numa operação assim,
+        <strong>não existe segunda chance</strong> — se a primeira compra der
+        errado, não haverá outra para consertar a impressão.
+      </div>
+    </div>
+  </figure>
+
+  <div class="atencao-box">
+    <b class="rot">Uma ressalva honesta sobre este número</b>
+    <p>
+      Parte dessa taxa baixa é limitação do próprio dataset, não só do negócio.
+      Ele cobre dois anos e termina em outubro de 2018: quem comprou em setembro
+      de 2018 praticamente não teve tempo de voltar. O número real de recompra da
+      empresa é provavelmente maior que <span id="p11-taxa-2">—</span>. Mesmo com
+      essa ressalva, a ordem de grandeza se mantém — é um negócio de compra
+      única.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================== COMO FIZEMOS -->
+<section class="q" id="metodo">
+  <div class="numero-pergunta">NOSSO MÉTODO</div>
+  <h2>Como chegamos a esses números</h2>
+
+  <p class="resposta-curta">
+    Os números acima não saíram de abrir os arquivos e somar. O dataset tem
+    <b>quatro armadilhas</b> que produzem resultados errados em quem faz o
+    caminho curto — e foi preciso resolver as quatro.
+  </p>
+
+  <p>
+    Esta seção existe porque a pergunta "de onde veio esse número?" vai aparecer.
+    Abaixo está o caminho inteiro, na ordem em que foi percorrido.
+  </p>
+
+  <div class="passos">
+    <div class="passo">
+      <h4>Abrimos os 9 arquivos e contamos tudo</h4>
+      <p>
+        Primeira conferência: quantas linhas, quantas colunas, o que está vazio.
+        Logo apareceu a primeira estranheza — o arquivo de avaliações tem
+        <b id="m-linhas-texto">—</b> linhas de texto, mas apenas
+        <b id="m-registros">—</b> avaliações.
+      </p>
+      <p>
+        O motivo: quando o cliente aperta Enter no meio do comentário, aquela
+        avaliação ocupa várias linhas no arquivo. Quem conta linhas de texto
+        superestima as avaliações em <b id="m-diferenca">—</b>.
+      </p>
+    </div>
+
+    <div class="passo">
+      <h4>Armadilha 1 — o arquivo de coordenadas multiplica tudo por 53</h4>
+      <p>
+        O arquivo de geolocalização tem <b id="m-geo-linhas">—</b> linhas para
+        apenas <b id="m-geo-ceps">—</b> CEPs diferentes: são várias medições de
+        latitude e longitude para o mesmo lugar. Juntar esse arquivo aos pedidos
+        de forma direta faria cada pedido virar <b id="m-geo-fator">—</b> pedidos.
+      </p>
+      <p>
+        <strong>O que fizemos:</strong> reduzimos a uma coordenada por CEP,
+        usando o valor mediano das medições.
+      </p>
+    </div>
+
+    <div class="passo">
+      <h4>Armadilha 2 — o arquivo de clientes não tem uma linha por cliente</h4>
+      <p>
+        Parece ter: são <b id="m-cli-linhas">—</b> linhas. Mas o arquivo gera um
+        código novo a cada compra, então a mesma pessoa aparece várias vezes com
+        códigos diferentes. Clientes de verdade são <b id="m-cli-reais">—</b>.
+      </p>
+      <p>
+        <strong>O que fizemos:</strong> passamos a usar a coluna
+        <code>customer_unique_id</code>, que é o código da pessoa. Sem isso, a
+        pergunta "os clientes voltam?" seria impossível de responder.
+      </p>
+    </div>
+
+    <div class="passo">
+      <h4>Armadilha 3 — avaliações repetidas</h4>
+      <p>
+        Há <b id="m-rev-dup">—</b> códigos de avaliação repetidos e
+        <b id="m-rev-mult">—</b> pedidos com mais de uma avaliação. Contar todas
+        infla as notas.
+      </p>
+      <p>
+        <strong>O que fizemos:</strong> mantivemos apenas a avaliação mais
+        recente de cada pedido.
+      </p>
+    </div>
+
+    <div class="passo">
+      <h4>Armadilha 4 — somar itens e pagamentos ao mesmo tempo infla a receita</h4>
+      <p>
+        Um pedido pode ter vários itens <em>e</em> várias formas de pagamento.
+        Cruzar os dois arquivos de uma vez faz cada item se multiplicar por cada
+        pagamento, e o faturamento aparece maior do que é.
+      </p>
+      <p>
+        <strong>O que fizemos:</strong> somamos os itens de um lado e os
+        pagamentos do outro, cada um até virar uma linha por pedido, e só então
+        juntamos. Conferência: o total bate exatamente com a soma bruta do
+        arquivo de pagamentos.
+      </p>
+    </div>
+
+    <div class="passo">
+      <h4>Separamos o que pode e o que não pode entrar na conta de prazo</h4>
+      <p>
+        Nem todo pedido serve para medir tempo de entrega. Há
+        <b id="m-sem-data">—</b> pedidos sem data de entrega registrada e alguns
+        com datas impossíveis — cliente recebendo antes da transportadora, por
+        exemplo.
+      </p>
+      <p>
+        <strong>O que fizemos:</strong> marcamos esses casos em vez de apagá-los,
+        e as contas de prazo usam os <b id="m-sla-valido">—</b> pedidos
+        confiáveis. Eles continuam aparecendo nas contagens de volume. Marcar em
+        vez de apagar permite a qualquer pessoa conferir quantos ficaram de fora.
+      </p>
+    </div>
+  </div>
+
+  <div class="atencao-box">
+    <b class="rot">Para quem for repetir a análise</b>
+    <p>
+      Todo o tratamento está em código, não em planilha. Cada número deste painel
+      é recalculado do zero a cada execução — ninguém digitou valor nenhum à mão.
+      Se mudarmos uma regra, o painel inteiro se atualiza junto e fica evidente o
+      que mudou.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================== O QUE ISSO SUGERE -->
+<section class="q" id="sugestoes">
+  <div class="numero-pergunta">LEITURA DO GRUPO</div>
+  <h2>O que esses dados sugerem</h2>
+
+  <p class="resposta-curta">
+    Cinco oportunidades que saltam da análise. Nenhuma está decidida — são o
+    ponto de partida da nossa discussão.
+  </p>
+
+  <p>
+    Cada bloco abaixo liga uma oportunidade ao número que a sustenta. Se o
+    número não convencer, a oportunidade cai.
+  </p>
+
+  <div id="lista-sugestoes"></div>
+
+  <div class="atencao-box">
+    <b class="rot">O que os dados NÃO sustentam</b>
+    <p>
+      Vale registrar o que descartamos, para não perdermos tempo depois.
+      <strong>Previsão de demanda e controle de estoque</strong> são inviáveis
+      aqui: o dataset não tem nenhuma informação de estoque.
+      <strong>Precificação dinâmica</strong> também não se sustenta — não há
+      dado de concorrência nem de margem, então qualquer recomendação de preço
+      seria chute com aparência de cálculo.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================== DECIDIR -->
+<section class="q" id="decidir">
+  <div class="numero-pergunta">PRÓXIMO PASSO</div>
+  <h2>Perguntas para o grupo decidir</h2>
+
+  <p class="resposta-curta">
+    A análise termina aqui. O que vem a seguir depende de decisões que são
+    nossas, não dos dados.
+  </p>
+
+  <div id="lista-decisoes"></div>
+
+  <p class="nota-pe">
+    Sugestão de encaminhamento: fechar as decisões 1 e 2 nesta reunião, já que
+    as outras dependem delas. As decisões 3 a 5 podem ficar para a próxima.
+  </p>
+</section>
+
+<footer class="q" style="text-align:center">
+  <p style="margin:0;color:var(--muted);font-size:.9rem">
+    Tech Challenge · Agentic AI · Fase 1<br>
+    Fonte: Brazilian E-Commerce Public Dataset by Olist ·
+    <span id="rodape-periodo">—</span> ·
+    <span id="rodape-registros">—</span> registros em <span id="rodape-arquivos">—</span> arquivos
+  </p>
+</footer>
+
+</div>
+
+<script src="assets/painel.js"></script>
+<script src="assets/graficos.js"></script>
+<script src="assets/diagrama.js"></script>
+<script src="assets/render.js"></script>
+</body>
+</html>

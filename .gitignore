@@ -1,0 +1,35 @@
+# Dados brutos e gerados (não publicar; o dataset vem do Kaggle)
+00-dataset/*.csv
+00-dataset/_original/
+00-dataset/data/
+*.parquet
+*.csv
+
+# Saídas geradas por scripts
+00-dataset/reports/
+__pycache__/
+*.pyc
+
+# Material fora do escopo oficial do projeto (3 agentes)
+projeto-paralelo-agentes/
+00-dataset/agentes/
+
+# Material do curso, envios e rascunhos locais (revisar antes de publicar)
+docs-curso/
+para-envio/
+fase-2-casos-de-uso/Plano-de-Orquestracao-Fase-2.html
+fase-3-prototipos/
+
+# Ambiente e sistema
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+.claude/
+
+# Análise da Fase 1 baseada em desenho de agentes fora do escopo oficial
+fase-1-visao-estrategica/pontos-de-ataque.md
+
+# Planilha gerada por scripts/gerar_planilha.py (a versão viva da equipe fica fora do repositório)
+fase-2-casos-de-uso/dados/*.xlsx
