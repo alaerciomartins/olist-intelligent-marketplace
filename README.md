@@ -51,6 +51,7 @@ olist-intelligent-marketplace/
 │   └── pipeline/                   bronze → silver → gold (compartilhado por todas as fases)
 ├── fase-1-visao-estrategica/       painel de leitura do dataset (HTML) e scripts
 ├── fase-2-casos-de-uso/            casos de uso, jornadas, fluxos (.drawio), painel e planilha
+├── fase-3-prototipos/              escopo previsto
 ├── fase-4-orquestracao/            escopo previsto
 └── fase-5-governanca/              escopo previsto
 ```
