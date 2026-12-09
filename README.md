@@ -33,6 +33,8 @@ decisões comerciais ficam com pessoas.
 | 4 | Orquestrar múltiplos agentes e automações | A fazer |
 | 5 | Governança, liderança e escala corporativa | A fazer |
 
+**Ver online (abre direto no navegador):** <https://alaerciomartins.github.io/olist-intelligent-marketplace/>
+
 **Fase 1 — painel de leitura do dataset:**
 [`fase-1-visao-estrategica/painel/index.html`](fase-1-visao-estrategica/painel/index.html)
 
