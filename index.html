@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist Intelligent Marketplace · Tech Challenge</title>
+<style>
+:root{color-scheme:light dark;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--line:#e3e3e3;--accent:#257de0}
+@media (prefers-color-scheme:dark){:root{--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--accent:#338ced}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 24px 56px}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
+p.lead{color:var(--ink2);margin:0 0 28px;max-width:680px}
+h2{font-size:18px;margin:32px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+a.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-decoration:none;color:inherit}
+a.card:hover,a.card:focus-visible{border-color:var(--accent);outline:none}
+a.card b{display:block;font-size:17px;margin-bottom:4px}
+a.card span{color:var(--ink2);font-size:14px}
+a.card em{display:inline-block;margin-top:10px;font-style:normal;font-size:13px;font-weight:600;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+a{color:var(--accent)}
+footer{margin-top:36px;color:var(--ink2);font-size:13px}
+code{font-size:.92em}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Tech Challenge · Agentic AI</div>
+  <h1>Olist Intelligent Marketplace</h1>
+  <p class="lead">Consultoria de IA Agêntica para a Olist, construída sobre 99.441 pedidos reais (set/2016 a out/2018). Os painéis abaixo mostram os dados e o raciocínio por trás de cada agente.</p>
+
+  <div class="cards">
+    <a class="card" href="fase-1-visao-estrategica/painel/index.html">
+      <b>Fase 1 · Leitura do dataset</b>
+      <span>Os 9 arquivos, o que há em cada um e onze perguntas sobre a operação, com um gráfico por pergunta.</span>
+      <em>Abrir painel →</em>
+    </a>
+    <a class="card" href="fase-2-casos-de-uso/painel/painel-fase-2-agentes.html">
+      <b>Fase 2 · Dados por trás de cada agente</b>
+      <span>Monitoramento Logístico, Análise de Reviews e Recuperação de Clientes, com a regra de cálculo de cada número.</span>
+      <em>Abrir painel →</em>
+    </a>
+  </div>
+
+  <h2>Os três agentes</h2>
+  <table>
+    <tr><th>Agente</th><th>O que resolve</th></tr>
+    <tr><td><b>Monitoramento Logístico</b></td><td>Pedidos travados ou atrasados que ninguém percebe até o cliente reclamar</td></tr>
+    <tr><td><b>Análise de Reviews</b></td><td>Avaliações negativas em fila cronológica, sem causa nem dono</td></tr>
+    <tr><td><b>Recuperação de Clientes</b></td><td>Primeira compra ruim que derruba a recompra</td></tr>
+  </table>
+  <p>Os agentes recomendam e classificam. Contato com clientes, compensações e decisões comerciais ficam com pessoas.</p>
+
+  <h2>Como conferir</h2>
+  <p>O pipeline de dados, os scripts de cada painel e os diagramas de fluxo estão neste repositório. O <a href="README.md">README</a> mostra o caminho do dado até cada conclusão e como recalcular tudo.</p>
+
+  <footer>Fonte dos dados: Brazilian E-Commerce Public Dataset by Olist (Kaggle), licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Uso acadêmico.</footer>
+</main>
+</body>
+</html>
