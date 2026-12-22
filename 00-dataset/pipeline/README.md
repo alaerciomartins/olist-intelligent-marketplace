@@ -46,7 +46,7 @@ de quase todo número errado publicado sobre o Olist:
 |---|---|---|---|
 | 1 | `geolocation` não tem chave: 1.000.163 coordenadas para 19.015 CEPs | join direto multiplica a tabela por ~53 | agregação por CEP com lat/lng medianos → 19.010 linhas |
 | 2 | `customers` tem 1 linha por **pedido**, não por cliente | base de clientes superestimada em 3.345; retenção impossível | `customer_unique_id` é a chave de pessoa em `dim_clientes` |
-| 3 | `reviews` tem 814 `review_id` duplicados e 551 pedidos com >1 avaliação | notas contadas em dobro | mantém a avaliação mais recente por pedido |
+| 3 | `reviews` tem 814 `review_id` duplicados e 547 pedidos com >1 avaliação | notas contadas em dobro | mantém a avaliação mais recente por pedido |
 | 4 | `order_items` e `payments` são **ambos** 1:N com `orders` | produto cartesiano infla a receita | cada um é agregado ao grão de pedido **antes** do merge |
 
 Validação: a soma de `valor_pago` em `fct_pedidos` é idêntica à soma bruta de
@@ -72,7 +72,7 @@ Principais flags em `fct_pedidos`:
 | `flag_divergencia_valor` | ~249 | pagamento difere de itens+frete em mais de R$1 |
 
 `sla_valido = entregue AND tem data de entrega AND sem incoerência temporal` →
-95.491 pedidos elegíveis para análise de prazo.
+95.097 pedidos elegíveis para análise de prazo.
 
 ## Colunas derivadas que destravam a análise
 
