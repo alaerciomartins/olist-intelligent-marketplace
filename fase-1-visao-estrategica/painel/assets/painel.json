@@ -1,5 +1,5 @@
 {
- "gerado_em": "03/10/2026",
+ "gerado_em": "22/12/2026",
  "fichas": [
   {
    "arquivo": "olist_orders_dataset.csv",
@@ -12113,7 +12113,7 @@
   "clientes_linhas": 99441,
   "clientes_reais": 96096,
   "reviews_duplicadas": 814,
-  "reviews_pedidos_multiplos": 551,
+  "reviews_pedidos_multiplos": 547,
   "pedidos_sem_item": 775,
   "pedidos_sem_review": 768,
   "sla_valido": 95097,

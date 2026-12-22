@@ -58,7 +58,7 @@ def medir_bronze() -> dict:
     m["geolocation_linhas_duplicadas"] = int(ge.duplicated().sum())
     m["geolocation_ceps_distintos"] = int(ge.geolocation_zip_code_prefix.nunique())
     m["geolocation_fator_explosao"] = round(len(ge) / ge.geolocation_zip_code_prefix.nunique(), 1)
-    m["reviews_pedidos_com_mais_de_um"] = int(re_.order_id.duplicated().sum())
+    m["reviews_pedidos_com_mais_de_um"] = int((re_.order_id.value_counts() > 1).sum())
     m["clientes_reais"] = int(cu.customer_unique_id.nunique())
     m["clientes_linhas"] = len(cu)
 
