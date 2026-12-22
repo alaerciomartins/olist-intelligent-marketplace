@@ -25,7 +25,6 @@ venv/
 .env
 .DS_Store
 Thumbs.db
-.claude/
 
 # Análise da Fase 1 baseada em desenho de agentes fora do escopo oficial
 fase-1-visao-estrategica/pontos-de-ataque.md
