@@ -3,48 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Olist Intelligent Marketplace · Tech Challenge</title>
+<title>Olist Intelligent Marketplace · Menu do projeto</title>
 <style>
-:root{color-scheme:light dark;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--line:#e3e3e3;--accent:#257de0}
-@media (prefers-color-scheme:dark){:root{--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--accent:#338ced}}
+:root{color-scheme:light dark;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--line:#e3e3e3;--accent:#257de0;--accent-soft:#e8f1fc}
+@media (prefers-color-scheme:dark){:root{--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--accent:#338ced;--accent-soft:#12233a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:860px;margin:0 auto;padding:40px 24px 56px}
+main{max-width:940px;margin:0 auto;padding:40px 24px 56px}
 .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-weight:600}
-h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
-p.lead{color:var(--ink2);margin:0 0 28px;max-width:680px}
-h2{font-size:18px;margin:32px 0 12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-a.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-decoration:none;color:inherit}
-a.card:hover,a.card:focus-visible{border-color:var(--accent);outline:none}
-a.card b{display:block;font-size:17px;margin-bottom:4px}
-a.card span{color:var(--ink2);font-size:14px}
-a.card em{display:inline-block;margin-top:10px;font-style:normal;font-size:13px;font-weight:600;color:var(--accent)}
+h1{font-size:32px;line-height:1.2;margin:6px 0 10px}
+p.lead{color:var(--ink2);margin:0 0 8px;max-width:700px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:38px 0 6px}
+p.hint{margin:0 0 14px;color:var(--ink2);font-size:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+a.btn{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none;color:inherit;min-height:96px;transition:border-color .15s,transform .15s}
+a.btn:hover,a.btn:focus-visible{border-color:var(--accent);outline:none;transform:translateY(-2px)}
+a.btn .t{font-size:17px;font-weight:650}
+a.btn .d{color:var(--ink2);font-size:14px;flex:1}
+a.btn .go{font-size:13px;font-weight:650;color:var(--accent);margin-top:6px}
+a.big{background:var(--accent-soft);border-color:var(--accent);min-height:150px;padding:24px}
+a.big .t{font-size:22px}
+a.big .d{font-size:15px}
+a.big .go{font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
 a{color:var(--accent)}
-footer{margin-top:36px;color:var(--ink2);font-size:13px}
-code{font-size:.92em}
+.note{margin-top:14px;color:var(--ink2);font-size:14px}
+footer{margin-top:40px;color:var(--ink2);font-size:13px}
 </style>
 </head>
 <body>
 <main>
   <div class="kicker">Tech Challenge · Agentic AI</div>
   <h1>Olist Intelligent Marketplace</h1>
-  <p class="lead">Consultoria de IA Agêntica para a Olist, construída sobre 99.441 pedidos reais (set/2016 a out/2018). Os painéis abaixo mostram os dados e o raciocínio por trás de cada agente.</p>
+  <p class="lead">Consultoria de IA Agêntica para a Olist, construída sobre 99.441 pedidos reais (set/2016 a out/2018). Esta página é o menu do projeto: cada botão abre direto no navegador, sem baixar nada.</p>
 
-  <div class="cards">
-    <a class="card" href="fase-1-visao-estrategica/painel/index.html">
-      <b>Fase 1 · Leitura do dataset</b>
-      <span>Os 9 arquivos, o que há em cada um e onze perguntas sobre a operação, com um gráfico por pergunta.</span>
-      <em>Abrir painel →</em>
+  <h2>1 · Comece por aqui: os painéis</h2>
+  <p class="hint">É nos painéis que estão os números, os gráficos e a regra de cálculo de cada conclusão.</p>
+  <div class="grid g2">
+    <a class="btn big" href="fase-1-visao-estrategica/painel/index.html">
+      <span class="t">Fase 1 · Leitura do dataset</span>
+      <span class="d">Os 9 arquivos, o que há em cada um e onze perguntas sobre a operação, com um gráfico por pergunta.</span>
+      <span class="go">Abrir painel →</span>
     </a>
-    <a class="card" href="fase-2-casos-de-uso/painel/painel-fase-2-agentes.html">
-      <b>Fase 2 · Dados por trás de cada agente</b>
-      <span>Monitoramento Logístico, Análise de Reviews e Recuperação de Clientes, com a regra de cálculo de cada número.</span>
-      <em>Abrir painel →</em>
+    <a class="btn big" href="fase-2-casos-de-uso/painel/painel-fase-2-agentes.html">
+      <span class="t">Fase 2 · Dados por trás de cada agente</span>
+      <span class="d">Monitoramento Logístico, Análise de Reviews e Recuperação de Clientes, com a regra de cálculo de cada número.</span>
+      <span class="go">Abrir painel →</span>
+    </a>
+  </div>
+
+  <h2>2 · Diagramas da Fase 2</h2>
+  <p class="hint">Fluxo de dados, uma jornada por agente e o limite de autonomia dos agentes. Abrem no visualizador do diagrams.net.</p>
+  <div class="grid g3">
+    <a class="btn" href="https://viewer.diagrams.net/?lightbox=1&amp;nav=1#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Falaerciomartins%2Folist-intelligent-marketplace%2Fmain%2Ffase-2-casos-de-uso%2Ffluxos%2F01-arquitetura-fluxo-de-dados.drawio">
+      <span class="t">Arquitetura e fluxo de dados</span>
+      <span class="d">Como o dado circula até cada agente.</span>
+      <span class="go">Ver diagrama →</span>
+    </a>
+    <a class="btn" href="https://viewer.diagrams.net/?lightbox=1&amp;nav=1#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Falaerciomartins%2Folist-intelligent-marketplace%2Fmain%2Ffase-2-casos-de-uso%2Ffluxos%2F02-jornada-monitoramento-logistico.drawio">
+      <span class="t">Jornada · Monitoramento Logístico</span>
+      <span class="d">Gatilho, entradas, decisões, ações e saída.</span>
+      <span class="go">Ver diagrama →</span>
+    </a>
+    <a class="btn" href="https://viewer.diagrams.net/?lightbox=1&amp;nav=1#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Falaerciomartins%2Folist-intelligent-marketplace%2Fmain%2Ffase-2-casos-de-uso%2Ffluxos%2F03-jornada-analise-de-reviews.drawio">
+      <span class="t">Jornada · Análise de Reviews</span>
+      <span class="d">Gatilho, entradas, decisões, ações e saída.</span>
+      <span class="go">Ver diagrama →</span>
+    </a>
+    <a class="btn" href="https://viewer.diagrams.net/?lightbox=1&amp;nav=1#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Falaerciomartins%2Folist-intelligent-marketplace%2Fmain%2Ffase-2-casos-de-uso%2Ffluxos%2F04-jornada-recuperacao-de-clientes.drawio">
+      <span class="t">Jornada · Recuperação de Clientes</span>
+      <span class="d">Gatilho, entradas, decisões, ações e saída.</span>
+      <span class="go">Ver diagrama →</span>
+    </a>
+    <a class="btn" href="https://viewer.diagrams.net/?lightbox=1&amp;nav=1#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Falaerciomartins%2Folist-intelligent-marketplace%2Fmain%2Ffase-2-casos-de-uso%2Ffluxos%2F05-autonomia-dos-agentes.drawio">
+      <span class="t">Autonomia dos agentes</span>
+      <span class="d">Até onde cada agente age e onde entra uma pessoa.</span>
+      <span class="go">Ver diagrama →</span>
+    </a>
+  </div>
+
+  <h2>3 · Código e documentação</h2>
+  <p class="hint">Abrem no GitHub. Qualquer pessoa pode ler, sem conta.</p>
+  <div class="grid g3">
+    <a class="btn" href="https://github.com/alaerciomartins/olist-intelligent-marketplace">
+      <span class="t">Repositório completo</span>
+      <span class="d">Todos os arquivos do projeto.</span>
+      <span class="go">Abrir no GitHub →</span>
+    </a>
+    <a class="btn" href="https://github.com/alaerciomartins/olist-intelligent-marketplace#readme">
+      <span class="t">README geral</span>
+      <span class="d">Caminho do dado até cada conclusão e como recalcular tudo.</span>
+      <span class="go">Ler →</span>
+    </a>
+    <a class="btn" href="https://github.com/alaerciomartins/olist-intelligent-marketplace/blob/main/00-dataset/pipeline/README.md">
+      <span class="t">Pipeline de dados</span>
+      <span class="d">Origem, ingestão e tratamento dos dados da Olist.</span>
+      <span class="go">Ler →</span>
+    </a>
+    <a class="btn" href="https://github.com/alaerciomartins/olist-intelligent-marketplace/blob/main/fase-1-visao-estrategica/README.md">
+      <span class="t">Fase 1 · Visão estratégica</span>
+      <span class="d">Documentação e scripts do painel da Fase 1.</span>
+      <span class="go">Ler →</span>
+    </a>
+    <a class="btn" href="https://github.com/alaerciomartins/olist-intelligent-marketplace/blob/main/fase-2-casos-de-uso/README.md">
+      <span class="t">Fase 2 · Casos de uso</span>
+      <span class="d">Dados, diagramas, scripts e rastreabilidade dos agentes.</span>
+      <span class="go">Ler →</span>
+    </a>
+    <a class="btn" href="https://github.com/alaerciomartins/olist-intelligent-marketplace/blob/main/fase-3-prototipos/README.md">
+      <span class="t">Fase 3 · Protótipos</span>
+      <span class="d">Ainda não iniciada: interface e protótipo dos agentes.</span>
+      <span class="go">Ler →</span>
+    </a>
+    <a class="btn" href="https://github.com/alaerciomartins/olist-intelligent-marketplace/blob/main/fase-4-orquestracao/README.md">
+      <span class="t">Fase 4 · Orquestração</span>
+      <span class="d">Ainda não iniciada: orquestrador que encadeia os agentes.</span>
+      <span class="go">Ler →</span>
+    </a>
+    <a class="btn" href="https://github.com/alaerciomartins/olist-intelligent-marketplace/blob/main/fase-5-governanca/README.md">
+      <span class="t">Fase 5 · Governança</span>
+      <span class="d">Ainda não iniciada: política de autonomia, auditoria e custo.</span>
+      <span class="go">Ler →</span>
     </a>
   </div>
 
@@ -55,10 +139,7 @@ code{font-size:.92em}
     <tr><td><b>Análise de Reviews</b></td><td>Avaliações negativas em fila cronológica, sem causa nem dono</td></tr>
     <tr><td><b>Recuperação de Clientes</b></td><td>Primeira compra ruim que derruba a recompra</td></tr>
   </table>
-  <p>Os agentes recomendam e classificam. Contato com clientes, compensações e decisões comerciais ficam com pessoas.</p>
-
-  <h2>Como conferir</h2>
-  <p>O pipeline de dados, os scripts de cada painel e os diagramas de fluxo estão neste repositório. O <a href="README.md">README</a> mostra o caminho do dado até cada conclusão e como recalcular tudo.</p>
+  <p class="note">Os agentes recomendam e classificam. Contato com clientes, compensações e decisões comerciais ficam com pessoas.</p>
 
   <footer>Fonte dos dados: Brazilian E-Commerce Public Dataset by Olist (Kaggle), licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Uso acadêmico.</footer>
 </main>
