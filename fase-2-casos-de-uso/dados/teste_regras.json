@@ -1,0 +1,145 @@
+{
+ "fonte": "Base histórica Olist (set/2016 a out/2018), camada analítica do projeto",
+ "limites_testados": {
+  "aprovacao_dias": 2,
+  "transporte_dias": 12,
+  "antecedencia_dias": 3,
+  "postagem": "data limite de cada pedido"
+ },
+ "logistica": {
+  "pedidos_testados": 95097,
+  "pedidos_atrasados": 7793,
+  "linha_de_base_postagem_fora_do_limite": {
+   "alertas": 8694,
+   "alertas_que_atrasaram": 2128,
+   "precisao_pct": 24.5,
+   "cobertura_pct": 27.3
+  },
+  "alto_por_antecedencia": [
+   {
+    "dias_antes": 1,
+    "alertas": 9242,
+    "alertas_que_atrasaram": 7793,
+    "precisao_pct": 84.3,
+    "cobertura_pct": 100.0
+   },
+   {
+    "dias_antes": 2,
+    "alertas": 10786,
+    "alertas_que_atrasaram": 7793,
+    "precisao_pct": 72.3,
+    "cobertura_pct": 100.0
+   },
+   {
+    "dias_antes": 3,
+    "alertas": 12502,
+    "alertas_que_atrasaram": 7793,
+    "precisao_pct": 62.3,
+    "cobertura_pct": 100.0
+   },
+   {
+    "dias_antes": 4,
+    "alertas": 14407,
+    "alertas_que_atrasaram": 7793,
+    "precisao_pct": 54.1,
+    "cobertura_pct": 100.0
+   },
+   {
+    "dias_antes": 5,
+    "alertas": 16604,
+    "alertas_que_atrasaram": 7793,
+    "precisao_pct": 46.9,
+    "cobertura_pct": 100.0
+   },
+   {
+    "dias_antes": 7,
+    "alertas": 24988,
+    "alertas_que_atrasaram": 7793,
+    "precisao_pct": 31.2,
+    "cobertura_pct": 100.0
+   },
+   {
+    "dias_antes": 10,
+    "alertas": 38959,
+    "alertas_que_atrasaram": 7793,
+    "precisao_pct": 20.0,
+    "cobertura_pct": 100.0
+   }
+  ],
+  "definicao_de_atraso": {
+   "atrasados_regra_do_projeto": 7793,
+   "taxa_regra_do_projeto_pct": 8.2,
+   "entregues_no_proprio_dia_prometido": 1283,
+   "atrasados_contando_so_dias_seguintes": 6510,
+   "taxa_contando_so_dias_seguintes_pct": 6.8,
+   "precisao_alto_contando_so_dias_seguintes_pct": 52.1
+  },
+  "medio": {
+   "alertas": 31936,
+   "alertas_que_atrasaram": 6352,
+   "precisao_pct": 19.9,
+   "cobertura_pct": 81.5
+  },
+  "alto_ou_medio": {
+   "alertas": 35297,
+   "alertas_que_atrasaram": 7793,
+   "precisao_pct": 22.1,
+   "cobertura_pct": 100.0
+  },
+  "medio_dias_antes_da_data_prometida_mediana": 11.5,
+  "fila_do_risco_alto": [
+   {
+    "grupo": "Ainda não postado",
+    "pedidos": 1365,
+    "atrasaram": 914,
+    "taxa_atraso_pct": 67.0
+   },
+   {
+    "grupo": "Postado fora do limite",
+    "pedidos": 2235,
+    "atrasaram": 1442,
+    "taxa_atraso_pct": 64.5
+   },
+   {
+    "grupo": "Postado no limite",
+    "pedidos": 8902,
+    "atrasaram": 5437,
+    "taxa_atraso_pct": 61.1
+   }
+  ],
+  "alertas_altos_por_dia_2018": 46.0
+ },
+ "recuperacao": {
+  "pedidos_com_experiencia_negativa": 18157,
+  "prioridade": [
+   {
+    "nivel": "Alta",
+    "pedidos": 6351,
+    "pct": 35.0,
+    "valor_pago": 1202221.69
+   },
+   {
+    "nivel": "Média",
+    "pedidos": 11680,
+    "pct": 64.3,
+    "valor_pago": 2141194.54
+   },
+   {
+    "nivel": "Baixa",
+    "pedidos": 126,
+    "pct": 0.7,
+    "valor_pago": 21039.96
+   }
+  ],
+  "alta_sem_entrega_registrada": 2221,
+  "alta_atraso_e_nota_baixa": 4130
+ },
+ "regras": {
+  "atraso": "entregue depois da data prometida (coluna atrasado, pedidos com sla_valido)",
+  "alto": "não entregue quando faltam N dias para a data prometida",
+  "medio": "passou do limite de aprovação, postagem ou transporte antes de entrar na faixa de risco alto",
+  "precisao": "alertas que viraram atraso / alertas",
+  "cobertura": "atrasos que tiveram alerta / atrasos",
+  "limitacao": "só entram pedidos entregues com datas válidas; pedidos nunca entregues ficam fora"
+ }
+}
