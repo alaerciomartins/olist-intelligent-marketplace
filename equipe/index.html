@@ -50,7 +50,21 @@ async function derivar(senha){
   const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha.trim().normalize('NFC')),'PBKDF2',false,['deriveBits']);
   return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(D.sal),iterations:D.voltas},m,256));
 }
-function mostrar(h){document.open();document.write(h);document.close()}
+const pronta=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
+async function mostrar(h){
+  await pronta; // só troca depois que esta tela terminou de carregar, para as duas não se misturarem
+  const n=new DOMParser().parseFromString(h,'text/html');
+  const r=document.adoptNode(n.documentElement), css=[...r.querySelectorAll('link[rel=stylesheet]')];
+  // só aparece com o visual carregado (ou após 3 s, se ele falhar) e sem animar as cores na abertura
+  const semAnimar=document.createElement('style'); semAnimar.textContent='*{transition:none!important}'; r.querySelector('head').append(semAnimar);
+  const visual=Promise.race([Promise.all(css.map(l=>new Promise(k=>{l.onload=l.onerror=k}))),new Promise(k=>setTimeout(k,3000))]);
+  r.style.visibility='hidden';
+  document.replaceChild(r,document.documentElement);
+  await visual;
+  r.style.visibility=''; scrollTo(0,0);
+  void r.offsetHeight; // aplica as cores finais antes de religar as animações
+  semAnimar.remove(); void r.offsetHeight;
+}
 function ler(){try{return localStorage.getItem(K)}catch(e){return null}}
 function gravar(v){try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch(e){}}
 $('ver').onchange=e=>{$('s').type=e.target.checked?'text':'password'};
@@ -59,12 +73,16 @@ $('f').onsubmit=async e=>{
   try{
     const c=await derivar($('s').value), h=await abrir(c);
     if($('lem').checked)gravar(btoa(String.fromCharCode(...c)));
-    mostrar(h);
+    await mostrar(h);
   }catch(x){
     $('msg').textContent='Senha incorreta. Confira e tente de novo.';$('b').disabled=false;$('b').textContent='Abrir';$('s').select();
   }
 };
-(async()=>{const g=ler();if(g){try{mostrar(await abrir(un(g)))}catch(e){gravar(null)}}})();
+(async()=>{
+  const g=ler(); if(!g)return;
+  const r=document.documentElement; r.style.visibility='hidden'; // evita piscar a tela de senha
+  try{await mostrar(await abrir(un(g)))}catch(e){gravar(null);r.style.visibility=''}
+})();
 </script>
 </body>
 </html>
