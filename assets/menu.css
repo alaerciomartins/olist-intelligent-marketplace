@@ -44,7 +44,7 @@ h1{font:800 clamp(30px,4.4vw,46px)/1.08 Manrope,Inter,sans-serif;letter-spacing:
 .andamento li.ok::before{background:#e8f4ec;color:#2c6e47}
 .andamento li.agora::before{background:var(--solid);color:#fff}
 .andamento li.depois{color:#8a98a6}
-.selo{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;background:#f1f3f6;color:var(--ink3)}
+.selo{font-style:normal;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;background:#f1f3f6;color:var(--ink3)}
 .selo.ok{background:#e8f4ec;color:#2c6e47}
 .selo.agora{background:var(--soft);color:var(--accent)}
 
