@@ -77,8 +77,8 @@ def drawio(f: Fluxo) -> str:
                  f'<mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
 
     txt = "text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;"
-    caixa("t", f.titulo, txt + "fontSize=22;fontStyle=1;fontColor=#12355b;", 30, 18, 840, 30)
-    caixa("s", f.sub, txt + "fontSize=14;fontColor=#51606f;", 30, 46, 840, 24)
+    caixa("titulo", f.titulo, txt + "fontSize=22;fontStyle=1;fontColor=#12355b;", 30, 18, 840, 30)
+    caixa("subtitulo", f.sub, txt + "fontSize=14;fontColor=#51606f;", 30, 46, 840, 24)
     for id, n in f.nos.items():
         _, fundo, borda, cor = TIPOS[n["tipo"]]
         forma = {"decisao": "rhombus;spacingLeft=34;spacingRight=34;", "gatilho": "rounded=1;arcSize=50;"}.get(
@@ -112,6 +112,8 @@ def drawio(f: Fluxo) -> str:
             x += 46 + 7.2 * len(nome)
     if f.nota:
         caixa("nota", f.nota, txt + "fontSize=12;fontColor=#51606f;", 30, y + (20 if f.legenda else 12), 840, 20)
+    ids = [x.split('"')[1] for x in c]
+    assert len(ids) == len(set(ids)), f"códigos repetidos em {f.arquivo}"
     return (f'<mxfile host="app.diagrams.net"><diagram name="{e(f.titulo)}" id="d1"><mxGraphModel dx="1000" dy="800" '
             f'grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" '
             f'pageWidth="{LARGURA}" pageHeight="{f.altura}" math="0" shadow="0"><root>{"".join(c)}</root>'
