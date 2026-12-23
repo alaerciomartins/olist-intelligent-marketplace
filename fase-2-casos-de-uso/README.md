@@ -17,7 +17,8 @@
 
 | Caminho | O que é |
 |---|---|
-| `fluxos/*.drawio` | Cinco diagramas: arquitetura e fluxo de dados, três jornadas e autonomia |
+| `fluxos/*.drawio` e `*.png` | Cinco fluxogramas: arquitetura e fluxo de dados, três jornadas e autonomia. O `.png` é para o relatório, o `.drawio` é editável |
+| `scripts/gerar_fluxos.py` | Desenha os cinco fluxogramas nos dois formatos |
 | `scripts/dados_agentes.py` | Calcula os números que sustentam o desenho dos agentes e grava `dados/dados_agentes.json` |
 | `scripts/teste_regras.py` | Testa as regras de prioridade dos agentes nos pedidos históricos e grava `dados/teste_regras.json` |
 | `scripts/gerar_graficos.py` | Gera os oito gráficos de `graficos/`, prontos para o relatório |
@@ -30,6 +31,7 @@
 python fase-2-casos-de-uso/scripts/dados_agentes.py
 python fase-2-casos-de-uso/scripts/teste_regras.py
 python fase-2-casos-de-uso/scripts/gerar_graficos.py
+python fase-2-casos-de-uso/scripts/gerar_fluxos.py
 python fase-2-casos-de-uso/scripts/gerar_painel.py
 python fase-2-casos-de-uso/scripts/gerar_planilha.py
 ```
