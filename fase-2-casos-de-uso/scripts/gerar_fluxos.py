@@ -100,15 +100,15 @@ def drawio(f: Fluxo) -> str:
         if s["rotulo"]:
             x, y = pos_rotulo(f, s)
             w = larg_rotulo(s["rotulo"])
-            caixa(f"l{i}", s["rotulo"], "text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;"
+            caixa(f"rot{i}", s["rotulo"], "text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;"
                   "fontSize=13;fontColor=#33414f;fillColor=none;strokeColor=none;", x - w / 2, y - 10, w, 20)
     y = f.altura - 46
     if f.legenda:
         x = 30
         for i, (tp, nome) in enumerate(LEGENDA):
             _, fundo, borda, _ = TIPOS[tp]
-            caixa(f"g{i}", "", f"rounded=1;fillColor={fundo};strokeColor={borda};", x, y + 3, 18, 14)
-            caixa(f"h{i}", nome, txt + "fontSize=12;fontColor=#51606f;", x + 24, y, 140, 20)
+            caixa(f"leg{i}", "", f"rounded=1;fillColor={fundo};strokeColor={borda};", x, y + 3, 18, 14)
+            caixa(f"legt{i}", nome, txt + "fontSize=12;fontColor=#51606f;", x + 24, y, 140, 20)
             x += 46 + 7.2 * len(nome)
     if f.nota:
         caixa("nota", f.nota, txt + "fontSize=12;fontColor=#51606f;", 30, y + (20 if f.legenda else 12), 840, 20)
