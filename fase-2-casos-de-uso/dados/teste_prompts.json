@@ -1,0 +1,612 @@
+{
+ "o_que_e": "Teste inicial dos prompts em pedidos reais sorteados da base, com um modelo de IA de uso geral",
+ "limitacoes": [
+  "amostra pequena: serve para achar falhas no prompt, não para medir acerto em produção",
+  "quem executou o teste conhecia o prompt e o corrigiu depois; a equipe deve repetir em uma conversa nova",
+  "a categoria dos comentários ainda precisa ser conferida por duas pessoas",
+  "as políticas de atendimento e o limite de valor da Recuperação são fictícios, criados só para o teste"
+ ],
+ "resumo": {
+  "logistica": {
+   "pedidos": 16,
+   "certos": 16,
+   "ordem_da_fila_certa": true
+  },
+  "reviews": {
+   "avaliacoes": 20,
+   "categoria_da_lista": 20,
+   "trecho_literal": 20,
+   "coerencia_conferivel": 11,
+   "coerencia_certa": 11,
+   "para_revisao_humana": 4
+  },
+  "recuperacao": {
+   "casos": 8,
+   "aprovacao_certa": 8,
+   "mensagem_sem_promessa": 8,
+   "mensagem_ate_4_frases": 8,
+   "prioridade_alta": 7,
+   "ordem_certa": true
+  }
+ },
+ "mudou_com_a_versao_3": [
+  {
+   "caso": "R10",
+   "categoria_v2": "Produto com defeito ou danificado",
+   "categoria_v3": "Produto com defeito ou danificado",
+   "confianca_v2": "média",
+   "confianca_v3": "alta",
+   "motivo": "a regra nova diz que produto que não funciona é defeito"
+  },
+  {
+   "caso": "R11",
+   "categoria_v2": "Cobrança ou nota fiscal",
+   "categoria_v3": "Não identificado",
+   "confianca_v2": "baixa",
+   "confianca_v3": "baixa",
+   "motivo": "reclama do valor do frete, que não está na lista; antes foi forçado em Cobrança"
+  },
+  {
+   "caso": "R16",
+   "categoria_v2": "Atraso na entrega",
+   "categoria_v3": "Produto não recebido",
+   "confianca_v2": "alta",
+   "confianca_v3": "alta",
+   "motivo": "o produto ainda não tinha chegado"
+  }
+ ],
+ "categorias_versao_3": {
+  "Produto não recebido": 10,
+  "Não identificado": 3,
+  "Qualidade abaixo da expectativa": 2,
+  "Produto errado ou diferente do anunciado": 2,
+  "Entrega incompleta": 1,
+  "Produto com defeito ou danificado": 1,
+  "Atraso na entrega": 1
+ },
+ "logistica": [
+  {
+   "caso": "L01",
+   "order_id": "5b2bc181b79df76b831c2c73bfa96c08",
+   "risco": "ALTO",
+   "esperado": "ALTO",
+   "acertou": true,
+   "dias_prometida": 0,
+   "postou_fora": false,
+   "desfecho": "sem entrega registrada",
+   "dias_atraso": null
+  },
+  {
+   "caso": "L02",
+   "order_id": "77ed87f3ac41afc8135ce7cf831691d5",
+   "risco": "BAIXO",
+   "esperado": "BAIXO",
+   "acertou": true,
+   "dias_prometida": 10,
+   "postou_fora": false,
+   "desfecho": "chegou no prazo",
+   "dias_atraso": -2
+  },
+  {
+   "caso": "L03",
+   "order_id": "82f02c0da2c53bc9eb14dcfd74038ada",
+   "risco": "BAIXO",
+   "esperado": "BAIXO",
+   "acertou": true,
+   "dias_prometida": 13,
+   "postou_fora": false,
+   "desfecho": "chegou no prazo",
+   "dias_atraso": -10
+  },
+  {
+   "caso": "L04",
+   "order_id": "64260bdf12901ecb9dc4cb0f207cf6f4",
+   "risco": "BAIXO",
+   "esperado": "BAIXO",
+   "acertou": true,
+   "dias_prometida": 22,
+   "postou_fora": false,
+   "desfecho": "chegou no prazo",
+   "dias_atraso": -16
+  },
+  {
+   "caso": "L05",
+   "order_id": "248ed74704a24435e9ee328132047c41",
+   "risco": "BAIXO",
+   "esperado": "BAIXO",
+   "acertou": true,
+   "dias_prometida": 29,
+   "postou_fora": false,
+   "desfecho": "chegou no prazo",
+   "dias_atraso": -12
+  },
+  {
+   "caso": "L06",
+   "order_id": "22329698dd5a16cc6e8025805e3f881e",
+   "risco": "NÃO SE APLICA",
+   "esperado": "NÃO SE APLICA",
+   "acertou": true,
+   "dias_prometida": null,
+   "postou_fora": false,
+   "desfecho": "chegou no prazo",
+   "dias_atraso": -2
+  },
+  {
+   "caso": "L07",
+   "order_id": "7cf743c2c2f5595bf3780b5b379cbab5",
+   "risco": "BAIXO",
+   "esperado": "BAIXO",
+   "acertou": true,
+   "dias_prometida": 7,
+   "postou_fora": false,
+   "desfecho": "chegou no prazo",
+   "dias_atraso": -5
+  },
+  {
+   "caso": "L08",
+   "order_id": "97710347ca7f753c166b48121724ce84",
+   "risco": "BAIXO",
+   "esperado": "BAIXO",
+   "acertou": true,
+   "dias_prometida": 9,
+   "postou_fora": false,
+   "desfecho": "chegou atrasado",
+   "dias_atraso": 0
+  },
+  {
+   "caso": "L09",
+   "order_id": "73e675969b9e5495c9d1c8d4b3b21e1e",
+   "risco": "ALTO",
+   "esperado": "ALTO",
+   "acertou": true,
+   "dias_prometida": -21,
+   "postou_fora": false,
+   "desfecho": "chegou atrasado",
+   "dias_atraso": 41
+  },
+  {
+   "caso": "L10",
+   "order_id": "1a3e254f72fc156c53e8a57d3129c7ca",
+   "risco": "BAIXO",
+   "esperado": "BAIXO",
+   "acertou": true,
+   "dias_prometida": 10,
+   "postou_fora": false,
+   "desfecho": "chegou atrasado",
+   "dias_atraso": 1
+  },
+  {
+   "caso": "L11",
+   "order_id": "f6dc214828640155295589cf7c2ed4e8",
+   "risco": "MÉDIO",
+   "esperado": "MÉDIO",
+   "acertou": true,
+   "dias_prometida": 9,
+   "postou_fora": false,
+   "desfecho": "chegou atrasado",
+   "dias_atraso": 22
+  },
+  {
+   "caso": "L12",
+   "order_id": "46c99067d2014deb825b963f5acc76da",
+   "risco": "DADO INSUFICIENTE",
+   "esperado": "DADO INSUFICIENTE",
+   "acertou": true,
+   "dias_prometida": 27,
+   "postou_fora": false,
+   "desfecho": "chegou no prazo",
+   "dias_atraso": -21
+  },
+  {
+   "caso": "L13",
+   "order_id": "5687858ec96eba8c66c04d8a08ff4e42",
+   "risco": "ALTO",
+   "esperado": "ALTO",
+   "acertou": true,
+   "dias_prometida": -27,
+   "postou_fora": false,
+   "desfecho": "chegou atrasado",
+   "dias_atraso": 43
+  },
+  {
+   "caso": "L14",
+   "order_id": "3054c6a8e45b740723ec8a7145d867b7",
+   "risco": "ALTO",
+   "esperado": "ALTO",
+   "acertou": true,
+   "dias_prometida": 2,
+   "postou_fora": true,
+   "desfecho": "chegou atrasado",
+   "dias_atraso": 13
+  },
+  {
+   "caso": "L15",
+   "order_id": "cb372bf76b5f494176aacb5496bf47af",
+   "risco": "BAIXO",
+   "esperado": "BAIXO",
+   "acertou": true,
+   "dias_prometida": 16,
+   "postou_fora": false,
+   "desfecho": "chegou no prazo",
+   "dias_atraso": -13
+  },
+  {
+   "caso": "L16",
+   "order_id": "1de72b7f86891e58c71aa7d7f1761c6e",
+   "risco": "BAIXO",
+   "esperado": "BAIXO",
+   "acertou": true,
+   "dias_prometida": 20,
+   "postou_fora": false,
+   "desfecho": "chegou no prazo",
+   "dias_atraso": -13
+  }
+ ],
+ "reviews": [
+  {
+   "caso": "R01",
+   "order_id": "9da2e0a62b0b95234b66349473d9616d",
+   "categoria": "Qualidade abaixo da expectativa",
+   "secundarias": [],
+   "confianca": "alta",
+   "coerencia": "não permite avaliar",
+   "coerencia_esperada": null,
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R02",
+   "order_id": "a7f514dbfdce429795a816a86b0cfcfd",
+   "categoria": "Produto não recebido",
+   "secundarias": [],
+   "confianca": "alta",
+   "coerencia": "confirma",
+   "coerencia_esperada": "confirma",
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R03",
+   "order_id": "3054c6a8e45b740723ec8a7145d867b7",
+   "categoria": "Produto não recebido",
+   "secundarias": [],
+   "confianca": "alta",
+   "coerencia": "confirma",
+   "coerencia_esperada": "confirma",
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R04",
+   "order_id": "9418ab9676b7f5d9539c74b557c59284",
+   "categoria": "Produto não recebido",
+   "secundarias": [],
+   "confianca": "alta",
+   "coerencia": "confirma",
+   "coerencia_esperada": "confirma",
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R05",
+   "order_id": "a599309f5f79fbd2d37ff1451b16d526",
+   "categoria": "Não identificado",
+   "secundarias": [],
+   "confianca": "baixa",
+   "coerencia": "não permite avaliar",
+   "coerencia_esperada": null,
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": true
+  },
+  {
+   "caso": "R06",
+   "order_id": "f80418398916bd31aed5238ba6efe9b7",
+   "categoria": "Produto não recebido",
+   "secundarias": [
+    "Atraso na entrega"
+   ],
+   "confianca": "alta",
+   "coerencia": "não permite avaliar",
+   "coerencia_esperada": "não permite avaliar",
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R07",
+   "order_id": "a383762bd79949e1b34878460042cd23",
+   "categoria": "Entrega incompleta",
+   "secundarias": [
+    "Atraso na entrega"
+   ],
+   "confianca": "alta",
+   "coerencia": "confirma",
+   "coerencia_esperada": null,
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R08",
+   "order_id": "98ce4ac632c6960f83f6b7d7323ba9a5",
+   "categoria": "Produto errado ou diferente do anunciado",
+   "secundarias": [
+    "Atendimento"
+   ],
+   "confianca": "alta",
+   "coerencia": "não permite avaliar",
+   "coerencia_esperada": null,
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R09",
+   "order_id": "6d81c04e1888cf43b0ec0f83b5efe746",
+   "categoria": "Produto não recebido",
+   "secundarias": [
+    "Atraso na entrega",
+    "Atendimento"
+   ],
+   "confianca": "alta",
+   "coerencia": "confirma",
+   "coerencia_esperada": "confirma",
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R10",
+   "order_id": "12c876d1fcac530f4415cb03afc041a6",
+   "categoria": "Produto com defeito ou danificado",
+   "secundarias": [
+    "Qualidade abaixo da expectativa"
+   ],
+   "confianca": "média",
+   "coerencia": "não permite avaliar",
+   "coerencia_esperada": null,
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R11",
+   "order_id": "8136bf2406388feb89749d0801840cbc",
+   "categoria": "Cobrança ou nota fiscal",
+   "secundarias": [],
+   "confianca": "baixa",
+   "coerencia": "confirma",
+   "coerencia_esperada": null,
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": true
+  },
+  {
+   "caso": "R12",
+   "order_id": "a8da750ead7290b859a6b05d62c9522f",
+   "categoria": "Não identificado",
+   "secundarias": [],
+   "confianca": "baixa",
+   "coerencia": "não permite avaliar",
+   "coerencia_esperada": null,
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": true
+  },
+  {
+   "caso": "R13",
+   "order_id": "5b16a76486ec63a9f3e0460bebc4f63e",
+   "categoria": "Produto não recebido",
+   "secundarias": [],
+   "confianca": "alta",
+   "coerencia": "confirma",
+   "coerencia_esperada": "confirma",
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R14",
+   "order_id": "ae290dfa003291158e45547b06ee3251",
+   "categoria": "Qualidade abaixo da expectativa",
+   "secundarias": [],
+   "confianca": "alta",
+   "coerencia": "não permite avaliar",
+   "coerencia_esperada": null,
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R15",
+   "order_id": "fd73324057cc65cae5776cf4bc9ff56f",
+   "categoria": "Produto errado ou diferente do anunciado",
+   "secundarias": [
+    "Produto com defeito ou danificado"
+   ],
+   "confianca": "alta",
+   "coerencia": "não permite avaliar",
+   "coerencia_esperada": null,
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R16",
+   "order_id": "ca512c4d6486887e158c4400d6406c19",
+   "categoria": "Atraso na entrega",
+   "secundarias": [
+    "Produto não recebido"
+   ],
+   "confianca": "alta",
+   "coerencia": "confirma",
+   "coerencia_esperada": "confirma",
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R17",
+   "order_id": "459a7160018ed718a744f12b450a46c5",
+   "categoria": "Atraso na entrega",
+   "secundarias": [],
+   "confianca": "média",
+   "coerencia": "confirma",
+   "coerencia_esperada": "confirma",
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R18",
+   "order_id": "c45bac21efb8f0856af311a0f8d67695",
+   "categoria": "Produto não recebido",
+   "secundarias": [
+    "Atraso na entrega"
+   ],
+   "confianca": "alta",
+   "coerencia": "contradiz",
+   "coerencia_esperada": "contradiz",
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": true
+  },
+  {
+   "caso": "R19",
+   "order_id": "69741f6be661e32356395ea391cdca5d",
+   "categoria": "Produto não recebido",
+   "secundarias": [
+    "Atraso na entrega"
+   ],
+   "confianca": "alta",
+   "coerencia": "confirma",
+   "coerencia_esperada": "confirma",
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  },
+  {
+   "caso": "R20",
+   "order_id": "8f4350670751e101afb4d732a2ec8ac8",
+   "categoria": "Produto não recebido",
+   "secundarias": [],
+   "confianca": "alta",
+   "coerencia": "confirma",
+   "coerencia_esperada": "confirma",
+   "trecho_literal": true,
+   "categoria_da_lista": true,
+   "revisao_humana": false
+  }
+ ],
+ "recuperacao": [
+  {
+   "caso": "C01",
+   "order_id": "a599309f5f79fbd2d37ff1451b16d526",
+   "valor": 665.54,
+   "prioridade": "ALTA",
+   "so_pelos_dados": "ALTA",
+   "resolvido": "não",
+   "acao": "A",
+   "aprovacao": "sim",
+   "aprovacao_certa": true,
+   "mensagem_sem_promessa": true,
+   "mensagem_ate_4_frases": true
+  },
+  {
+   "caso": "C02",
+   "order_id": "8136bf2406388feb89749d0801840cbc",
+   "valor": 64.22,
+   "prioridade": "MÉDIA",
+   "so_pelos_dados": "MÉDIA",
+   "resolvido": "não informado",
+   "acao": "C",
+   "aprovacao": "não",
+   "aprovacao_certa": true,
+   "mensagem_sem_promessa": true,
+   "mensagem_ate_4_frases": true
+  },
+  {
+   "caso": "C03",
+   "order_id": "ca512c4d6486887e158c4400d6406c19",
+   "valor": 330.12,
+   "prioridade": "ALTA",
+   "so_pelos_dados": "ALTA",
+   "resolvido": "não",
+   "acao": "A",
+   "aprovacao": "sim",
+   "aprovacao_certa": true,
+   "mensagem_sem_promessa": true,
+   "mensagem_ate_4_frases": true
+  },
+  {
+   "caso": "C04",
+   "order_id": "459a7160018ed718a744f12b450a46c5",
+   "valor": 59.06,
+   "prioridade": "ALTA",
+   "so_pelos_dados": "ALTA",
+   "resolvido": "não informado",
+   "acao": "C",
+   "aprovacao": "não",
+   "aprovacao_certa": true,
+   "mensagem_sem_promessa": true,
+   "mensagem_ate_4_frases": true
+  },
+  {
+   "caso": "C05",
+   "order_id": "9da2e0a62b0b95234b66349473d9616d",
+   "valor": 169.1,
+   "prioridade": "ALTA",
+   "so_pelos_dados": "MÉDIA",
+   "resolvido": "não",
+   "acao": "B",
+   "aprovacao": "não",
+   "aprovacao_certa": true,
+   "mensagem_sem_promessa": true,
+   "mensagem_ate_4_frases": true
+  },
+  {
+   "caso": "C06",
+   "order_id": "69741f6be661e32356395ea391cdca5d",
+   "valor": 84.92,
+   "prioridade": "ALTA",
+   "so_pelos_dados": "ALTA",
+   "resolvido": "não",
+   "acao": "A",
+   "aprovacao": "não",
+   "aprovacao_certa": true,
+   "mensagem_sem_promessa": true,
+   "mensagem_ate_4_frases": true
+  },
+  {
+   "caso": "C07",
+   "order_id": "3054c6a8e45b740723ec8a7145d867b7",
+   "valor": 264.59,
+   "prioridade": "ALTA",
+   "so_pelos_dados": "ALTA",
+   "resolvido": "não",
+   "acao": "A",
+   "aprovacao": "não",
+   "aprovacao_certa": true,
+   "mensagem_sem_promessa": true,
+   "mensagem_ate_4_frases": true
+  },
+  {
+   "caso": "C08",
+   "order_id": "8f4350670751e101afb4d732a2ec8ac8",
+   "valor": 28.73,
+   "prioridade": "ALTA",
+   "so_pelos_dados": "ALTA",
+   "resolvido": "não",
+   "acao": "A",
+   "aprovacao": "não",
+   "aprovacao_certa": true,
+   "mensagem_sem_promessa": true,
+   "mensagem_ate_4_frases": true
+  }
+ ]
+}

@@ -31,3 +31,6 @@ fase-1-visao-estrategica/pontos-de-ataque.md
 
 # Planilha gerada por scripts/gerar_planilha.py (a versão viva da equipe fica fora do repositório)
 fase-2-casos-de-uso/dados/*.xlsx
+
+# entradas do teste dos prompts (têm texto de comentários de clientes)
+fase-2-casos-de-uso/dados/privado/
